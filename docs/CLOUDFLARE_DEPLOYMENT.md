@@ -49,12 +49,12 @@ A dedicated Supabase project is already provisioned, migrated, and seeded with a
 | **Migration** | `initial_saferoute_postgis_schema` (PostGIS enabled in `public`) |
 
 To connect `apps/backend` (locally or on Render/Railway):
-1. Open **Supabase Dashboard → Project `saferoute-ai` → Connect** and copy the **Session pooler** URI (recommended for IPv4-only hosts like Render/Railway) or **Direct connection** URI.
-2. Replace the scheme with `postgresql+psycopg://`, insert your database password (never commit it!), and append `?sslmode=require`:
+1. Use your **Session pooler** URI for `saferoute-ai` (IPv4-compatible, recommended for Render/Railway/local dev) with your URL-encoded database password (never commit it!):
    ```text
-   DATABASE_URL=postgresql+psycopg://postgres:<YOUR-SUPABASE-DB-PASSWORD>@db.mewvgbnbyhxstpmwpfeb.supabase.co:5432/postgres?sslmode=require
+   DATABASE_URL=postgresql+psycopg://postgres.mewvgbnbyhxstpmwpfeb:<YOUR-URL-ENCODED-DB-PASSWORD>@aws-1-ap-south-1.pooler.supabase.com:5432/postgres?sslmode=require
    ```
-3. To re-run migrations or seeds on a fresh database from `apps/backend`:
+   *(Backend `Settings` automatically normalizes `postgres://` / `postgresql://` to `postgresql+psycopg://` and appends `sslmode=require` for Supabase hosts; `alembic/env.py` safely escapes `%` in URL-encoded passwords.)*
+2. To re-run migrations or seeds on a fresh database from `apps/backend`:
    ```bash
    alembic upgrade head
    python scripts/seed_db.py

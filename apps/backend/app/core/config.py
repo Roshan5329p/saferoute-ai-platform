@@ -5,6 +5,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
@@ -23,6 +24,21 @@ class Settings(BaseSettings):
     ENV: str = "development"
 
     DATABASE_URL: str = f"sqlite:///{(BACKEND_ROOT / 'saferoute_local.db').as_posix()}"
+
+    @field_validator("DATABASE_URL", mode="before")
+    @classmethod
+    def _normalize_database_url(cls, value: object) -> object:
+        if not isinstance(value, str):
+            return value
+        url = value.strip()
+        if url.startswith("postgres://"):
+            url = "postgresql+psycopg://" + url[len("postgres://") :]
+        elif url.startswith("postgresql://"):
+            url = "postgresql+psycopg://" + url[len("postgresql://") :]
+        if ("supabase.co" in url or "supabase.com" in url) and "sslmode=" not in url:
+            sep = "&" if "?" in url else "?"
+            url = f"{url}{sep}sslmode=require"
+        return url
 
     JWT_SECRET_KEY: str = "saferoute-local-dev-secret-change-in-production-32b"
     JWT_ALGORITHM: str = "HS256"
