@@ -104,6 +104,7 @@ def assess_segment(
     weather: dict[str, Any] | None = None,
     traffic: dict[str, Any] | None = None,
     now_local: datetime | None = None,
+    include_shap: bool = True,
 ) -> dict[str, Any]:
     now_ist = now_local or datetime.now(IST)
     weather_data = weather or {"status": "unavailable"}
@@ -147,7 +148,7 @@ def assess_segment(
         month=now_ist.month,
         highway_class=segment.highway_class,
     )
-    ml_pred = ml_service.predict(ml_inp)
+    ml_pred = ml_service.predict(ml_inp, include_shap=include_shap)
 
     # Layer 2 & 3: Transparent Rule-Based Vehicle & Context Adjustments
     rule_adjustments: list[dict[str, Any]] = []

@@ -37,11 +37,11 @@ class MLService:
         if macro_path.exists():
             self.tn_macro_context = json.loads(macro_path.read_text(encoding="utf-8"))
 
-    def predict(self, inp: RoadSegmentMLInput) -> MLSeverityPrediction:
+    def predict(self, inp: RoadSegmentMLInput, include_shap: bool = True) -> MLSeverityPrediction:
         if self.predictor is None:
             self.load()
         assert self.predictor is not None, "ML predictor failed to load."
-        return self.predictor.predict(inp)
+        return self.predictor.predict(inp, include_shap=include_shap)
 
     def model_info(self) -> dict[str, Any]:
         if self.predictor is None:

@@ -2,6 +2,14 @@
 
 This guide documents the exact production deployment steps so pushing to GitHub builds **`apps/web`** cleanly on **Cloudflare Pages** on the very first deploy and every subsequent push.
 
+## Live Production Endpoints
+
+| Component | Platform | URL / Identifier |
+|---|---|---|
+| **Web SPA/PWA** | Cloudflare Pages (`saferoute-ai-platform`) | https://saferoute-ai-platform.pages.dev |
+| **Backend API** | Railway (`saferoute-ai-platform-api`) | https://saferoute-ai-platform-api-production.up.railway.app |
+| **Database** | Supabase PostgreSQL + PostGIS (`ap-south-1`) | Project ref `mewvgbnbyhxstpmwpfeb` (RLS enabled; least-privilege `saferoute_app` role) |
+
 ---
 
 ## 1. Cloudflare Pages Settings (`apps/web`)

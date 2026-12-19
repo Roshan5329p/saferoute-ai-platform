@@ -179,6 +179,7 @@ class SeverityPredictor:
         )
         self.encoded_feature_names: list[str] = list(self.preprocessor.get_feature_names_out())
         self.explainer = shap.TreeExplainer(self.estimator)
+        self._pred_cache: dict[tuple[Any, ...], tuple[float, str, str, list[ShapContribution]]] = {}
 
         if metrics_path is None:
             preferred = (
@@ -235,7 +236,7 @@ class SeverityPredictor:
         logit = np.array([[math.log(p / (1.0 - p))]])
         return float(np.clip(self.calibrator.predict_proba(logit)[0, 1], 0.0, 1.0))
 
-    def predict(self, inp: RoadSegmentMLInput) -> MLSeverityPrediction:
+    def predict(self, inp: RoadSegmentMLInput, include_shap: bool = True) -> MLSeverityPrediction:
         ts = datetime.now(timezone.utc).isoformat()
 
         domain_shift_warning = False
@@ -268,6 +269,37 @@ class SeverityPredictor:
                 limitations_note=DEFAULT_LIMITATIONS_NOTE,
             )
 
+        cache_key = (
+            inp.area_type,
+            inp.road_feature,
+            inp.road_condition,
+            inp.weather_condition,
+            inp.vehicle_category,
+            inp.vehicle_subtype,
+            inp.hour,
+            inp.day_of_week,
+            inp.month,
+            inp.highway_class,
+            include_shap,
+        )
+        cached = self._pred_cache.get(cache_key)
+        if cached is not None:
+            cal_prob, risk_category, confidence_level, explanations = cached
+            return MLSeverityPrediction(
+                model_version=self.model_version,
+                predicted_at=ts,
+                prediction_role="calibrated_historical_severity_prior",
+                insufficient_data=False,
+                domain_shift_warning=domain_shift_warning,
+                domain_shift_reason=domain_shift_reason,
+                risk_category=risk_category,
+                ml_severity_probability=cal_prob,
+                confidence_level=confidence_level,
+                shap_explanations=explanations,
+                thresholds_used=self.thresholds,
+                limitations_note=DEFAULT_LIMITATIONS_NOTE,
+            )
+
         df = self._build_dataframe(inp)
         X_enc = self.preprocessor.transform(df)
         cal_prob = round(self._predict_calibrated_probability(X_enc), 4)
@@ -288,35 +320,40 @@ class SeverityPredictor:
         else:
             confidence_level = "high"
 
-        shap_row = _extract_positive_shap_row(self.explainer.shap_values(X_enc))
-        grouped: dict[str, float] = {}
-        for feat_name, s_val in zip(self.encoded_feature_names, shap_row, strict=True):
-            grp = _group_feature_name(feat_name)
-            grouped[grp] = grouped.get(grp, 0.0) + float(s_val)
-
         explanations: list[ShapContribution] = []
-        for grp, val in sorted(grouped.items(), key=lambda kv: abs(kv[1]), reverse=True)[:5]:
-            if abs(val) < 1e-4:
-                continue
-            disp = FEATURE_DISPLAY_NAMES.get(grp, grp.replace("_", " ").title())
-            raw_val = _format_raw_value(grp, inp)
-            direction = (
-                "increases_severity_risk" if val > 0 else "decreases_severity_risk"
-            )
-            verb = "raises" if val > 0 else "lowers"
-            explanations.append(
-                ShapContribution(
-                    feature=grp,
-                    display_name=disp,
-                    raw_value=raw_val,
-                    shap_value=round(val, 4),
-                    direction=direction,
-                    explanation=(
-                        f"{disp} ({raw_val}) {verb} predicted Fatal/Grievous severity odds "
-                        f"(SHAP {val:+.3f})."
-                    ),
+        if include_shap:
+            shap_row = _extract_positive_shap_row(self.explainer.shap_values(X_enc))
+            grouped: dict[str, float] = {}
+            for feat_name, s_val in zip(self.encoded_feature_names, shap_row, strict=True):
+                grp = _group_feature_name(feat_name)
+                grouped[grp] = grouped.get(grp, 0.0) + float(s_val)
+
+            for grp, val in sorted(grouped.items(), key=lambda kv: abs(kv[1]), reverse=True)[:5]:
+                if abs(val) < 1e-4:
+                    continue
+                disp = FEATURE_DISPLAY_NAMES.get(grp, grp.replace("_", " ").title())
+                raw_val = _format_raw_value(grp, inp)
+                direction = (
+                    "increases_severity_risk" if val > 0 else "decreases_severity_risk"
                 )
-            )
+                verb = "raises" if val > 0 else "lowers"
+                explanations.append(
+                    ShapContribution(
+                        feature=grp,
+                        display_name=disp,
+                        raw_value=raw_val,
+                        shap_value=round(val, 4),
+                        direction=direction,
+                        explanation=(
+                            f"{disp} ({raw_val}) {verb} predicted Fatal/Grievous severity odds "
+                            f"(SHAP {val:+.3f})."
+                        ),
+                    )
+                )
+
+        if len(self._pred_cache) >= 512:
+            self._pred_cache.clear()
+        self._pred_cache[cache_key] = (cal_prob, risk_category, confidence_level, explanations)
 
         return MLSeverityPrediction(
             model_version=self.model_version,

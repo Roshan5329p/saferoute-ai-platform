@@ -19,6 +19,7 @@ def list_segments_geojson(
     corridor: str | None = Query(default=None),
     vehicle: str = Query(default="two_wheeler", pattern="^(two_wheeler|car|heavy_vehicle)$"),
     include_live_weather: bool = Query(default=True),
+    limit: int | None = Query(default=None, ge=1, le=500),
     db: Session = Depends(get_db),
 ) -> dict:
     q = db.query(RoadSegment)
@@ -36,6 +37,8 @@ def list_segments_geojson(
         except ValueError as exc:
             raise HTTPException(status_code=400, detail="Invalid bbox format.") from exc
 
+    if limit is not None:
+        q = q.limit(limit)
     segments = q.all()
     if not segments:
         return {"type": "FeatureCollection", "features": [], "vehicle_category": vehicle}
@@ -65,6 +68,7 @@ def list_segments_geojson(
             vehicle_category=vehicle,
             hazards=haz_by_seg.get(seg.id, []),
             weather=weather,
+            include_shap=False,
         )
         features.append(
             {
