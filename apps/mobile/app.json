@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "SafeRoute AI",
+    "slug": "saferoute-ai",
+    "version": "1.0.0",
+    "scheme": "saferoute",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#102F36",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "ai.saferoute.mobile",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "SafeRoute AI uses your location to match nearby road segments and warn you before upcoming hazards.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "SafeRoute AI tracks your active journey in the background to deliver hands-free voice hazard alerts."
+      }
+    },
+    "android": {
+      "package": "ai.saferoute.mobile",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow SafeRoute AI to monitor upcoming road hazards during active journeys.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      "expo-sqlite"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

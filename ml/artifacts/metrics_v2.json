@@ -1,0 +1,1873 @@
+{
+  "model_version": "saferoute-severity-v2.0.0",
+  "schema_version": 2,
+  "prediction_role": "calibrated_historical_severity_prior",
+  "selected_algorithm": "random_forest",
+  "calibration_method": "isotonic",
+  "trained_at": "2026-12-19T06:26:00.247679+00:00",
+  "dataset": {
+    "doi": "10.5281/zenodo.16946653",
+    "raw_sha256": "998219e737ee2eb2d9105644abd6fd4eb144980c9c2889d906e06a81907ca867",
+    "clean_rows": 4052,
+    "high_severity_positive_count": 1802,
+    "base_rate_overall": 0.4447,
+    "base_rate_train_2013_2018": 0.4583,
+    "base_rate_test_2022_2023": 0.3901,
+    "missing_years_in_raw_csv": [
+      2019,
+      2020,
+      2021
+    ]
+  },
+  "before_vs_after": {
+    "protocol_a_spatial_cv": {
+      "base_rate": 0.4447,
+      "dummy_prior": {
+        "threshold": 0.5,
+        "base_rate": 0.4447,
+        "accuracy": 0.5553,
+        "precision_high_severity": 0.0,
+        "recall_high_severity": 0.0,
+        "f1_high_severity": 0.0,
+        "macro_f1": 0.357,
+        "roc_auc": 0.4662,
+        "pr_auc": 0.4242,
+        "pr_auc_lift_over_base_rate": 0.9538,
+        "brier_score": 0.2475,
+        "brier_skill_score": 0.0,
+        "ece_10bin": 0.0,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            2250,
+            0
+          ],
+          [
+            1802,
+            0
+          ]
+        ]
+      },
+      "v1_before": {
+        "model": "random_forest (class_weight=balanced_subsample, thr=0.50)",
+        "roc_auc": 0.617,
+        "pr_auc": 0.5657,
+        "pr_auc_lift": 1.272,
+        "macro_f1": 0.5944,
+        "recall_high_severity": 0.4978,
+        "precision_high_severity": 0.5634,
+        "brier_score": 0.2374,
+        "brier_skill_score": 0.0408
+      },
+      "v2_after": {
+        "model": "random_forest (unweighted + isotonic, tuned thr=0.38)",
+        "roc_auc": 0.6156,
+        "pr_auc": 0.5637,
+        "pr_auc_lift": 1.2675,
+        "macro_f1": 0.5122,
+        "recall_high_severity": 0.7636,
+        "precision_high_severity": 0.4779,
+        "brier_score": 0.2356,
+        "brier_skill_score": 0.0479,
+        "ece_10bin": 0.014
+      }
+    },
+    "protocol_b_temporal_holdout": {
+      "base_rate": 0.3901,
+      "dummy_prior": {
+        "threshold": 0.5,
+        "base_rate": 0.3901,
+        "accuracy": 0.6099,
+        "precision_high_severity": 0.0,
+        "recall_high_severity": 0.0,
+        "f1_high_severity": 0.0,
+        "macro_f1": 0.3789,
+        "roc_auc": 0.5,
+        "pr_auc": 0.3901,
+        "pr_auc_lift_over_base_rate": 1.0,
+        "brier_score": 0.2426,
+        "brier_skill_score": 0.0,
+        "ece_10bin": 0.0682,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            491,
+            0
+          ],
+          [
+            314,
+            0
+          ]
+        ]
+      },
+      "v1_before": {
+        "model": "random_forest (class_weight=balanced_subsample, thr=0.50)",
+        "roc_auc": 0.6124,
+        "pr_auc": 0.4992,
+        "pr_auc_lift": 1.2798,
+        "macro_f1": 0.5523,
+        "recall_high_severity": 0.6656,
+        "precision_high_severity": 0.4504,
+        "brier_score": 0.2478,
+        "brier_skill_score": -0.0216
+      },
+      "v2_after": {
+        "model": "random_forest (unweighted + isotonic, frozen thr=0.405)",
+        "roc_auc": 0.6165,
+        "pr_auc": 0.5079,
+        "pr_auc_lift": 1.3021,
+        "macro_f1": 0.3155,
+        "recall_high_severity": 0.9777,
+        "precision_high_severity": 0.3936,
+        "brier_score": 0.2367,
+        "brier_skill_score": 0.0242,
+        "ece_10bin": 0.0929
+      }
+    }
+  },
+  "thresholds": {
+    "protocol_a_oof": {
+      "low_threshold": 0.38,
+      "high_threshold": 0.463,
+      "recall_75_threshold": 0.38,
+      "recall_75_val_precision": 0.4779,
+      "recall_75_val_recall": 0.7636,
+      "f2_optimal_threshold": 0.165,
+      "f2_optimal_val_f2": 0.8007,
+      "f2_optimal_val_precision": 0.446,
+      "f2_optimal_val_recall": 0.9994
+    },
+    "protocol_b_frozen_from_2013_2018": {
+      "low_threshold": 0.405,
+      "high_threshold": 0.485,
+      "recall_75_threshold": 0.405,
+      "recall_75_val_precision": 0.4919,
+      "recall_75_val_recall": 0.7769,
+      "f2_optimal_threshold": 0.2,
+      "f2_optimal_val_f2": 0.8088,
+      "f2_optimal_val_precision": 0.4622,
+      "f2_optimal_val_recall": 0.9953
+    },
+    "production_risk_tiers": {
+      "low": "< 0.38",
+      "medium": "0.38 \u2013 0.463",
+      "high": ">= 0.463"
+    }
+  },
+  "selected_model_detailed": {
+    "protocol_a_at_tuned_recall75_thr": {
+      "threshold": 0.38,
+      "base_rate": 0.4447,
+      "accuracy": 0.5239,
+      "precision_high_severity": 0.4779,
+      "recall_high_severity": 0.7636,
+      "f1_high_severity": 0.5879,
+      "macro_f1": 0.5122,
+      "roc_auc": 0.6156,
+      "pr_auc": 0.5637,
+      "pr_auc_lift_over_base_rate": 1.2675,
+      "brier_score": 0.2356,
+      "brier_skill_score": 0.0479,
+      "ece_10bin": 0.014,
+      "confusion_matrix_labels": [
+        "minor_or_non_injury",
+        "fatal_or_grievous"
+      ],
+      "confusion_matrix": [
+        [
+          747,
+          1503
+        ],
+        [
+          426,
+          1376
+        ]
+      ]
+    },
+    "protocol_a_at_f2_thr": {
+      "threshold": 0.165,
+      "base_rate": 0.4447,
+      "accuracy": 0.4477,
+      "precision_high_severity": 0.446,
+      "recall_high_severity": 0.9994,
+      "f1_high_severity": 0.6168,
+      "macro_f1": 0.3141,
+      "roc_auc": 0.6156,
+      "pr_auc": 0.5637,
+      "pr_auc_lift_over_base_rate": 1.2675,
+      "brier_score": 0.2356,
+      "brier_skill_score": 0.0479,
+      "ece_10bin": 0.014,
+      "confusion_matrix_labels": [
+        "minor_or_non_injury",
+        "fatal_or_grievous"
+      ],
+      "confusion_matrix": [
+        [
+          13,
+          2237
+        ],
+        [
+          1,
+          1801
+        ]
+      ]
+    },
+    "protocol_a_high_tier_only": {
+      "threshold": 0.463,
+      "base_rate": 0.4447,
+      "accuracy": 0.6106,
+      "precision_high_severity": 0.6096,
+      "recall_high_severity": 0.3457,
+      "f1_high_severity": 0.4412,
+      "macro_f1": 0.5712,
+      "roc_auc": 0.6156,
+      "pr_auc": 0.5637,
+      "pr_auc_lift_over_base_rate": 1.2675,
+      "brier_score": 0.2356,
+      "brier_skill_score": 0.0479,
+      "ece_10bin": 0.014,
+      "confusion_matrix_labels": [
+        "minor_or_non_injury",
+        "fatal_or_grievous"
+      ],
+      "confusion_matrix": [
+        [
+          1851,
+          399
+        ],
+        [
+          1179,
+          623
+        ]
+      ]
+    },
+    "protocol_b_raw_uncalibrated_at_050": {
+      "threshold": 0.5,
+      "base_rate": 0.3901,
+      "accuracy": 0.5975,
+      "precision_high_severity": 0.4844,
+      "recall_high_severity": 0.4936,
+      "f1_high_severity": 0.489,
+      "macro_f1": 0.5785,
+      "roc_auc": 0.6178,
+      "pr_auc": 0.512,
+      "pr_auc_lift_over_base_rate": 1.3126,
+      "brier_score": 0.2399,
+      "brier_skill_score": 0.011,
+      "ece_10bin": 0.1113,
+      "confusion_matrix_labels": [
+        "minor_or_non_injury",
+        "fatal_or_grievous"
+      ],
+      "confusion_matrix": [
+        [
+          326,
+          165
+        ],
+        [
+          159,
+          155
+        ]
+      ]
+    },
+    "protocol_b_calibrated_at_050": {
+      "threshold": 0.5,
+      "base_rate": 0.3901,
+      "accuracy": 0.6186,
+      "precision_high_severity": 0.5178,
+      "recall_high_severity": 0.3248,
+      "f1_high_severity": 0.3992,
+      "macro_f1": 0.5599,
+      "roc_auc": 0.6165,
+      "pr_auc": 0.5079,
+      "pr_auc_lift_over_base_rate": 1.3021,
+      "brier_score": 0.2367,
+      "brier_skill_score": 0.0242,
+      "ece_10bin": 0.0929,
+      "confusion_matrix_labels": [
+        "minor_or_non_injury",
+        "fatal_or_grievous"
+      ],
+      "confusion_matrix": [
+        [
+          396,
+          95
+        ],
+        [
+          212,
+          102
+        ]
+      ]
+    },
+    "protocol_b_at_frozen_recall75_thr": {
+      "threshold": 0.405,
+      "base_rate": 0.3901,
+      "accuracy": 0.4037,
+      "precision_high_severity": 0.3936,
+      "recall_high_severity": 0.9777,
+      "f1_high_severity": 0.5612,
+      "macro_f1": 0.3155,
+      "roc_auc": 0.6165,
+      "pr_auc": 0.5079,
+      "pr_auc_lift_over_base_rate": 1.3021,
+      "brier_score": 0.2367,
+      "brier_skill_score": 0.0242,
+      "ece_10bin": 0.0929,
+      "confusion_matrix_labels": [
+        "minor_or_non_injury",
+        "fatal_or_grievous"
+      ],
+      "confusion_matrix": [
+        [
+          18,
+          473
+        ],
+        [
+          7,
+          307
+        ]
+      ]
+    },
+    "protocol_b_at_frozen_f2_thr": {
+      "threshold": 0.2,
+      "base_rate": 0.3901,
+      "accuracy": 0.3901,
+      "precision_high_severity": 0.3901,
+      "recall_high_severity": 1.0,
+      "f1_high_severity": 0.5612,
+      "macro_f1": 0.2806,
+      "roc_auc": 0.6165,
+      "pr_auc": 0.5079,
+      "pr_auc_lift_over_base_rate": 1.3021,
+      "brier_score": 0.2367,
+      "brier_skill_score": 0.0242,
+      "ece_10bin": 0.0929,
+      "confusion_matrix_labels": [
+        "minor_or_non_injury",
+        "fatal_or_grievous"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          491
+        ],
+        [
+          0,
+          314
+        ]
+      ]
+    },
+    "protocol_b_high_tier_only": {
+      "threshold": 0.485,
+      "base_rate": 0.3901,
+      "accuracy": 0.6099,
+      "precision_high_severity": 0.5,
+      "recall_high_severity": 0.3758,
+      "f1_high_severity": 0.4291,
+      "macro_f1": 0.5664,
+      "roc_auc": 0.6165,
+      "pr_auc": 0.5079,
+      "pr_auc_lift_over_base_rate": 1.3021,
+      "brier_score": 0.2367,
+      "brier_skill_score": 0.0242,
+      "ece_10bin": 0.0929,
+      "confusion_matrix_labels": [
+        "minor_or_non_injury",
+        "fatal_or_grievous"
+      ],
+      "confusion_matrix": [
+        [
+          373,
+          118
+        ],
+        [
+          196,
+          118
+        ]
+      ]
+    }
+  },
+  "reliability_tables": {
+    "protocol_a_5bin": [
+      {
+        "bin": "0.107\u20130.376",
+        "count": 808,
+        "mean_predicted_prob": 0.3389,
+        "observed_high_severity_rate": 0.3403,
+        "abs_gap": 0.0014
+      },
+      {
+        "bin": "0.376\u20130.393",
+        "count": 761,
+        "mean_predicted_prob": 0.3826,
+        "observed_high_severity_rate": 0.3811,
+        "abs_gap": 0.0015
+      },
+      {
+        "bin": "0.393\u20130.422",
+        "count": 847,
+        "mean_predicted_prob": 0.405,
+        "observed_high_severity_rate": 0.4002,
+        "abs_gap": 0.0047
+      },
+      {
+        "bin": "0.422\u20130.490",
+        "count": 825,
+        "mean_predicted_prob": 0.4502,
+        "observed_high_severity_rate": 0.4655,
+        "abs_gap": 0.0153
+      },
+      {
+        "bin": "0.490\u20130.876",
+        "count": 811,
+        "mean_predicted_prob": 0.5953,
+        "observed_high_severity_rate": 0.6338,
+        "abs_gap": 0.0384
+      }
+    ],
+    "protocol_a_10bin": [
+      {
+        "bin": "0.107\u20130.363",
+        "count": 406,
+        "mean_predicted_prob": 0.3065,
+        "observed_high_severity_rate": 0.2956,
+        "abs_gap": 0.0109
+      },
+      {
+        "bin": "0.363\u20130.376",
+        "count": 402,
+        "mean_predicted_prob": 0.3717,
+        "observed_high_severity_rate": 0.3856,
+        "abs_gap": 0.0139
+      },
+      {
+        "bin": "0.376\u20130.382",
+        "count": 406,
+        "mean_predicted_prob": 0.3783,
+        "observed_high_severity_rate": 0.4089,
+        "abs_gap": 0.0305
+      },
+      {
+        "bin": "0.382\u20130.393",
+        "count": 355,
+        "mean_predicted_prob": 0.3874,
+        "observed_high_severity_rate": 0.3493,
+        "abs_gap": 0.0381
+      },
+      {
+        "bin": "0.393\u20130.407",
+        "count": 445,
+        "mean_predicted_prob": 0.3976,
+        "observed_high_severity_rate": 0.3843,
+        "abs_gap": 0.0133
+      },
+      {
+        "bin": "0.407\u20130.422",
+        "count": 402,
+        "mean_predicted_prob": 0.4132,
+        "observed_high_severity_rate": 0.4179,
+        "abs_gap": 0.0048
+      },
+      {
+        "bin": "0.422\u20130.448",
+        "count": 413,
+        "mean_predicted_prob": 0.4349,
+        "observed_high_severity_rate": 0.4213,
+        "abs_gap": 0.0136
+      },
+      {
+        "bin": "0.448\u20130.490",
+        "count": 412,
+        "mean_predicted_prob": 0.4655,
+        "observed_high_severity_rate": 0.5097,
+        "abs_gap": 0.0442
+      },
+      {
+        "bin": "0.490\u20130.586",
+        "count": 404,
+        "mean_predicted_prob": 0.5358,
+        "observed_high_severity_rate": 0.604,
+        "abs_gap": 0.0681
+      },
+      {
+        "bin": "0.586\u20130.876",
+        "count": 407,
+        "mean_predicted_prob": 0.6544,
+        "observed_high_severity_rate": 0.6634,
+        "abs_gap": 0.009
+      }
+    ],
+    "protocol_b_5bin": [
+      {
+        "bin": "0.400\u20130.420",
+        "count": 144,
+        "mean_predicted_prob": 0.408,
+        "observed_high_severity_rate": 0.2778,
+        "abs_gap": 0.1302
+      },
+      {
+        "bin": "0.420\u20130.422",
+        "count": 164,
+        "mean_predicted_prob": 0.4199,
+        "observed_high_severity_rate": 0.3049,
+        "abs_gap": 0.115
+      },
+      {
+        "bin": "0.422\u20130.451",
+        "count": 174,
+        "mean_predicted_prob": 0.4353,
+        "observed_high_severity_rate": 0.3678,
+        "abs_gap": 0.0674
+      },
+      {
+        "bin": "0.451\u20130.518",
+        "count": 161,
+        "mean_predicted_prob": 0.4841,
+        "observed_high_severity_rate": 0.4286,
+        "abs_gap": 0.0555
+      },
+      {
+        "bin": "0.518\u20130.850",
+        "count": 162,
+        "mean_predicted_prob": 0.6634,
+        "observed_high_severity_rate": 0.5617,
+        "abs_gap": 0.1017
+      }
+    ],
+    "protocol_b_10bin": [
+      {
+        "bin": "0.400\u20130.409",
+        "count": 59,
+        "mean_predicted_prob": 0.4046,
+        "observed_high_severity_rate": 0.2881,
+        "abs_gap": 0.1165
+      },
+      {
+        "bin": "0.409\u20130.420",
+        "count": 85,
+        "mean_predicted_prob": 0.4103,
+        "observed_high_severity_rate": 0.2706,
+        "abs_gap": 0.1397
+      },
+      {
+        "bin": "0.420\u20130.420",
+        "count": 27,
+        "mean_predicted_prob": 0.4197,
+        "observed_high_severity_rate": 0.2963,
+        "abs_gap": 0.1234
+      },
+      {
+        "bin": "0.420\u20130.422",
+        "count": 137,
+        "mean_predicted_prob": 0.42,
+        "observed_high_severity_rate": 0.3066,
+        "abs_gap": 0.1134
+      },
+      {
+        "bin": "0.422\u20130.439",
+        "count": 81,
+        "mean_predicted_prob": 0.4263,
+        "observed_high_severity_rate": 0.3457,
+        "abs_gap": 0.0806
+      },
+      {
+        "bin": "0.439\u20130.451",
+        "count": 93,
+        "mean_predicted_prob": 0.4431,
+        "observed_high_severity_rate": 0.3871,
+        "abs_gap": 0.056
+      },
+      {
+        "bin": "0.451\u20130.482",
+        "count": 76,
+        "mean_predicted_prob": 0.4677,
+        "observed_high_severity_rate": 0.4868,
+        "abs_gap": 0.0192
+      },
+      {
+        "bin": "0.482\u20130.518",
+        "count": 85,
+        "mean_predicted_prob": 0.4988,
+        "observed_high_severity_rate": 0.3765,
+        "abs_gap": 0.1223
+      },
+      {
+        "bin": "0.518\u20130.667",
+        "count": 80,
+        "mean_predicted_prob": 0.569,
+        "observed_high_severity_rate": 0.5,
+        "abs_gap": 0.069
+      },
+      {
+        "bin": "0.667\u20130.850",
+        "count": 82,
+        "mean_predicted_prob": 0.7555,
+        "observed_high_severity_rate": 0.622,
+        "abs_gap": 0.1336
+      }
+    ]
+  },
+  "all_models_protocol_a": {
+    "logistic_regression": {
+      "raw": {
+        "threshold": 0.5,
+        "base_rate": 0.4447,
+        "accuracy": 0.6009,
+        "precision_high_severity": 0.5756,
+        "recall_high_severity": 0.3907,
+        "f1_high_severity": 0.4655,
+        "macro_f1": 0.5735,
+        "roc_auc": 0.6123,
+        "pr_auc": 0.562,
+        "pr_auc_lift_over_base_rate": 1.2637,
+        "brier_score": 0.2372,
+        "brier_skill_score": 0.0416,
+        "ece_10bin": 0.0178,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1731,
+            519
+          ],
+          [
+            1098,
+            704
+          ]
+        ]
+      },
+      "sigmoid": {
+        "threshold": 0.5,
+        "base_rate": 0.4447,
+        "accuracy": 0.5824,
+        "precision_high_severity": 0.618,
+        "recall_high_severity": 0.1598,
+        "f1_high_severity": 0.254,
+        "macro_f1": 0.482,
+        "roc_auc": 0.5979,
+        "pr_auc": 0.5467,
+        "pr_auc_lift_over_base_rate": 1.2294,
+        "brier_score": 0.2408,
+        "brier_skill_score": 0.0273,
+        "ece_10bin": 0.0168,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            2072,
+            178
+          ],
+          [
+            1514,
+            288
+          ]
+        ]
+      },
+      "isotonic": {
+        "threshold": 0.5,
+        "base_rate": 0.4447,
+        "accuracy": 0.5945,
+        "precision_high_severity": 0.607,
+        "recall_high_severity": 0.2503,
+        "f1_high_severity": 0.3544,
+        "macro_f1": 0.5294,
+        "roc_auc": 0.6015,
+        "pr_auc": 0.5527,
+        "pr_auc_lift_over_base_rate": 1.2428,
+        "brier_score": 0.2385,
+        "brier_skill_score": 0.0363,
+        "ece_10bin": 0.0143,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1958,
+            292
+          ],
+          [
+            1351,
+            451
+          ]
+        ]
+      }
+    },
+    "decision_tree": {
+      "raw": {
+        "threshold": 0.5,
+        "base_rate": 0.4447,
+        "accuracy": 0.6056,
+        "precision_high_severity": 0.5914,
+        "recall_high_severity": 0.3663,
+        "f1_high_severity": 0.4524,
+        "macro_f1": 0.5721,
+        "roc_auc": 0.5985,
+        "pr_auc": 0.5425,
+        "pr_auc_lift_over_base_rate": 1.22,
+        "brier_score": 0.2407,
+        "brier_skill_score": 0.0275,
+        "ece_10bin": 0.0412,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1794,
+            456
+          ],
+          [
+            1142,
+            660
+          ]
+        ]
+      },
+      "sigmoid": {
+        "threshold": 0.5,
+        "base_rate": 0.4447,
+        "accuracy": 0.5698,
+        "precision_high_severity": 0.6007,
+        "recall_high_severity": 0.0977,
+        "f1_high_severity": 0.168,
+        "macro_f1": 0.439,
+        "roc_auc": 0.5853,
+        "pr_auc": 0.5266,
+        "pr_auc_lift_over_base_rate": 1.1841,
+        "brier_score": 0.2429,
+        "brier_skill_score": 0.0186,
+        "ece_10bin": 0.0235,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            2133,
+            117
+          ],
+          [
+            1626,
+            176
+          ]
+        ]
+      },
+      "isotonic": {
+        "threshold": 0.5,
+        "base_rate": 0.4447,
+        "accuracy": 0.6074,
+        "precision_high_severity": 0.6428,
+        "recall_high_severity": 0.2636,
+        "f1_high_severity": 0.3739,
+        "macro_f1": 0.5439,
+        "roc_auc": 0.6042,
+        "pr_auc": 0.5522,
+        "pr_auc_lift_over_base_rate": 1.2416,
+        "brier_score": 0.2386,
+        "brier_skill_score": 0.0361,
+        "ece_10bin": 0.0265,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1986,
+            264
+          ],
+          [
+            1327,
+            475
+          ]
+        ]
+      }
+    },
+    "random_forest": {
+      "raw": {
+        "threshold": 0.5,
+        "base_rate": 0.4447,
+        "accuracy": 0.6101,
+        "precision_high_severity": 0.6076,
+        "recall_high_severity": 0.3479,
+        "f1_high_severity": 0.4425,
+        "macro_f1": 0.5713,
+        "roc_auc": 0.6187,
+        "pr_auc": 0.5672,
+        "pr_auc_lift_over_base_rate": 1.2754,
+        "brier_score": 0.2349,
+        "brier_skill_score": 0.0509,
+        "ece_10bin": 0.0076,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1845,
+            405
+          ],
+          [
+            1175,
+            627
+          ]
+        ]
+      },
+      "sigmoid": {
+        "threshold": 0.5,
+        "base_rate": 0.4447,
+        "accuracy": 0.5945,
+        "precision_high_severity": 0.6397,
+        "recall_high_severity": 0.202,
+        "f1_high_severity": 0.307,
+        "macro_f1": 0.5102,
+        "roc_auc": 0.6148,
+        "pr_auc": 0.5548,
+        "pr_auc_lift_over_base_rate": 1.2476,
+        "brier_score": 0.2389,
+        "brier_skill_score": 0.0348,
+        "ece_10bin": 0.0406,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            2045,
+            205
+          ],
+          [
+            1438,
+            364
+          ]
+        ]
+      },
+      "isotonic": {
+        "threshold": 0.5,
+        "base_rate": 0.4447,
+        "accuracy": 0.6096,
+        "precision_high_severity": 0.6451,
+        "recall_high_severity": 0.2714,
+        "f1_high_severity": 0.382,
+        "macro_f1": 0.5483,
+        "roc_auc": 0.6156,
+        "pr_auc": 0.5637,
+        "pr_auc_lift_over_base_rate": 1.2675,
+        "brier_score": 0.2356,
+        "brier_skill_score": 0.0479,
+        "ece_10bin": 0.014,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1981,
+            269
+          ],
+          [
+            1313,
+            489
+          ]
+        ]
+      }
+    },
+    "xgboost": {
+      "raw": {
+        "threshold": 0.5,
+        "base_rate": 0.4447,
+        "accuracy": 0.6059,
+        "precision_high_severity": 0.59,
+        "recall_high_severity": 0.3729,
+        "f1_high_severity": 0.457,
+        "macro_f1": 0.5738,
+        "roc_auc": 0.621,
+        "pr_auc": 0.5588,
+        "pr_auc_lift_over_base_rate": 1.2565,
+        "brier_score": 0.2354,
+        "brier_skill_score": 0.0488,
+        "ece_10bin": 0.0209,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1783,
+            467
+          ],
+          [
+            1130,
+            672
+          ]
+        ]
+      },
+      "sigmoid": {
+        "threshold": 0.5,
+        "base_rate": 0.4447,
+        "accuracy": 0.5849,
+        "precision_high_severity": 0.6402,
+        "recall_high_severity": 0.1521,
+        "f1_high_severity": 0.2457,
+        "macro_f1": 0.4797,
+        "roc_auc": 0.6101,
+        "pr_auc": 0.5454,
+        "pr_auc_lift_over_base_rate": 1.2264,
+        "brier_score": 0.2403,
+        "brier_skill_score": 0.0289,
+        "ece_10bin": 0.0226,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            2096,
+            154
+          ],
+          [
+            1528,
+            274
+          ]
+        ]
+      },
+      "isotonic": {
+        "threshold": 0.5,
+        "base_rate": 0.4447,
+        "accuracy": 0.6106,
+        "precision_high_severity": 0.6436,
+        "recall_high_severity": 0.2786,
+        "f1_high_severity": 0.3888,
+        "macro_f1": 0.5515,
+        "roc_auc": 0.6138,
+        "pr_auc": 0.5576,
+        "pr_auc_lift_over_base_rate": 1.2538,
+        "brier_score": 0.2371,
+        "brier_skill_score": 0.0421,
+        "ece_10bin": 0.0223,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1972,
+            278
+          ],
+          [
+            1300,
+            502
+          ]
+        ]
+      }
+    },
+    "hist_gradient_boosting": {
+      "raw": {
+        "threshold": 0.5,
+        "base_rate": 0.4447,
+        "accuracy": 0.6014,
+        "precision_high_severity": 0.581,
+        "recall_high_severity": 0.3724,
+        "f1_high_severity": 0.4538,
+        "macro_f1": 0.57,
+        "roc_auc": 0.6127,
+        "pr_auc": 0.5509,
+        "pr_auc_lift_over_base_rate": 1.2388,
+        "brier_score": 0.2377,
+        "brier_skill_score": 0.0398,
+        "ece_10bin": 0.0298,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1766,
+            484
+          ],
+          [
+            1131,
+            671
+          ]
+        ]
+      },
+      "sigmoid": {
+        "threshold": 0.5,
+        "base_rate": 0.4447,
+        "accuracy": 0.5758,
+        "precision_high_severity": 0.6509,
+        "recall_high_severity": 0.0993,
+        "f1_high_severity": 0.1724,
+        "macro_f1": 0.4436,
+        "roc_auc": 0.5992,
+        "pr_auc": 0.5397,
+        "pr_auc_lift_over_base_rate": 1.2136,
+        "brier_score": 0.2419,
+        "brier_skill_score": 0.0228,
+        "ece_10bin": 0.0196,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            2154,
+            96
+          ],
+          [
+            1623,
+            179
+          ]
+        ]
+      },
+      "isotonic": {
+        "threshold": 0.5,
+        "base_rate": 0.4447,
+        "accuracy": 0.6,
+        "precision_high_severity": 0.6329,
+        "recall_high_severity": 0.2392,
+        "f1_high_severity": 0.3472,
+        "macro_f1": 0.5294,
+        "roc_auc": 0.6072,
+        "pr_auc": 0.5522,
+        "pr_auc_lift_over_base_rate": 1.2416,
+        "brier_score": 0.2385,
+        "brier_skill_score": 0.0363,
+        "ece_10bin": 0.0177,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            2000,
+            250
+          ],
+          [
+            1371,
+            431
+          ]
+        ]
+      }
+    }
+  },
+  "all_models_protocol_b": {
+    "logistic_regression": {
+      "raw": {
+        "threshold": 0.5,
+        "base_rate": 0.3901,
+        "accuracy": 0.5764,
+        "precision_high_severity": 0.4668,
+        "recall_high_severity": 0.6051,
+        "f1_high_severity": 0.527,
+        "macro_f1": 0.5717,
+        "roc_auc": 0.6023,
+        "pr_auc": 0.4962,
+        "pr_auc_lift_over_base_rate": 1.2721,
+        "brier_score": 0.2444,
+        "brier_skill_score": -0.0077,
+        "ece_10bin": 0.1186,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            274,
+            217
+          ],
+          [
+            124,
+            190
+          ]
+        ]
+      },
+      "sigmoid": {
+        "threshold": 0.5,
+        "base_rate": 0.3901,
+        "accuracy": 0.6137,
+        "precision_high_severity": 0.5072,
+        "recall_high_severity": 0.3344,
+        "f1_high_severity": 0.4031,
+        "macro_f1": 0.5587,
+        "roc_auc": 0.604,
+        "pr_auc": 0.4902,
+        "pr_auc_lift_over_base_rate": 1.2568,
+        "brier_score": 0.2406,
+        "brier_skill_score": 0.008,
+        "ece_10bin": 0.0884,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            389,
+            102
+          ],
+          [
+            209,
+            105
+          ]
+        ]
+      },
+      "isotonic": {
+        "threshold": 0.5,
+        "base_rate": 0.3901,
+        "accuracy": 0.5988,
+        "precision_high_severity": 0.4857,
+        "recall_high_severity": 0.4873,
+        "f1_high_severity": 0.4865,
+        "macro_f1": 0.5786,
+        "roc_auc": 0.6067,
+        "pr_auc": 0.4958,
+        "pr_auc_lift_over_base_rate": 1.271,
+        "brier_score": 0.2414,
+        "brier_skill_score": 0.0049,
+        "ece_10bin": 0.1043,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            329,
+            162
+          ],
+          [
+            161,
+            153
+          ]
+        ]
+      }
+    },
+    "decision_tree": {
+      "raw": {
+        "threshold": 0.5,
+        "base_rate": 0.3901,
+        "accuracy": 0.5478,
+        "precision_high_severity": 0.4508,
+        "recall_high_severity": 0.7293,
+        "f1_high_severity": 0.5572,
+        "macro_f1": 0.5476,
+        "roc_auc": 0.605,
+        "pr_auc": 0.487,
+        "pr_auc_lift_over_base_rate": 1.2484,
+        "brier_score": 0.2467,
+        "brier_skill_score": -0.017,
+        "ece_10bin": 0.1309,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            212,
+            279
+          ],
+          [
+            85,
+            229
+          ]
+        ]
+      },
+      "sigmoid": {
+        "threshold": 0.5,
+        "base_rate": 0.3901,
+        "accuracy": 0.6161,
+        "precision_high_severity": 0.5758,
+        "recall_high_severity": 0.0605,
+        "f1_high_severity": 0.1095,
+        "macro_f1": 0.4324,
+        "roc_auc": 0.5858,
+        "pr_auc": 0.4723,
+        "pr_auc_lift_over_base_rate": 1.2108,
+        "brier_score": 0.2406,
+        "brier_skill_score": 0.0081,
+        "ece_10bin": 0.0779,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            477,
+            14
+          ],
+          [
+            295,
+            19
+          ]
+        ]
+      },
+      "isotonic": {
+        "threshold": 0.5,
+        "base_rate": 0.3901,
+        "accuracy": 0.6311,
+        "precision_high_severity": 0.5521,
+        "recall_high_severity": 0.2866,
+        "f1_high_severity": 0.3774,
+        "macro_f1": 0.5576,
+        "roc_auc": 0.6008,
+        "pr_auc": 0.4886,
+        "pr_auc_lift_over_base_rate": 1.2526,
+        "brier_score": 0.2391,
+        "brier_skill_score": 0.0143,
+        "ece_10bin": 0.0899,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            418,
+            73
+          ],
+          [
+            224,
+            90
+          ]
+        ]
+      }
+    },
+    "random_forest": {
+      "raw": {
+        "threshold": 0.5,
+        "base_rate": 0.3901,
+        "accuracy": 0.5975,
+        "precision_high_severity": 0.4844,
+        "recall_high_severity": 0.4936,
+        "f1_high_severity": 0.489,
+        "macro_f1": 0.5785,
+        "roc_auc": 0.6178,
+        "pr_auc": 0.512,
+        "pr_auc_lift_over_base_rate": 1.3126,
+        "brier_score": 0.2399,
+        "brier_skill_score": 0.011,
+        "ece_10bin": 0.1113,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            326,
+            165
+          ],
+          [
+            159,
+            155
+          ]
+        ]
+      },
+      "sigmoid": {
+        "threshold": 0.5,
+        "base_rate": 0.3901,
+        "accuracy": 0.646,
+        "precision_high_severity": 0.6,
+        "recall_high_severity": 0.2771,
+        "f1_high_severity": 0.3791,
+        "macro_f1": 0.5657,
+        "roc_auc": 0.6213,
+        "pr_auc": 0.513,
+        "pr_auc_lift_over_base_rate": 1.3152,
+        "brier_score": 0.2365,
+        "brier_skill_score": 0.0252,
+        "ece_10bin": 0.099,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            433,
+            58
+          ],
+          [
+            227,
+            87
+          ]
+        ]
+      },
+      "isotonic": {
+        "threshold": 0.405,
+        "base_rate": 0.3901,
+        "accuracy": 0.4037,
+        "precision_high_severity": 0.3936,
+        "recall_high_severity": 0.9777,
+        "f1_high_severity": 0.5612,
+        "macro_f1": 0.3155,
+        "roc_auc": 0.6165,
+        "pr_auc": 0.5079,
+        "pr_auc_lift_over_base_rate": 1.3021,
+        "brier_score": 0.2367,
+        "brier_skill_score": 0.0242,
+        "ece_10bin": 0.0929,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            18,
+            473
+          ],
+          [
+            7,
+            307
+          ]
+        ]
+      }
+    },
+    "xgboost": {
+      "raw": {
+        "threshold": 0.5,
+        "base_rate": 0.3901,
+        "accuracy": 0.5814,
+        "precision_high_severity": 0.47,
+        "recall_high_severity": 0.5732,
+        "f1_high_severity": 0.5165,
+        "macro_f1": 0.5737,
+        "roc_auc": 0.6124,
+        "pr_auc": 0.5133,
+        "pr_auc_lift_over_base_rate": 1.3159,
+        "brier_score": 0.2437,
+        "brier_skill_score": -0.0048,
+        "ece_10bin": 0.1248,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            288,
+            203
+          ],
+          [
+            134,
+            180
+          ]
+        ]
+      },
+      "sigmoid": {
+        "threshold": 0.5,
+        "base_rate": 0.3901,
+        "accuracy": 0.6124,
+        "precision_high_severity": 0.6667,
+        "recall_high_severity": 0.0127,
+        "f1_high_severity": 0.025,
+        "macro_f1": 0.3916,
+        "roc_auc": 0.5907,
+        "pr_auc": 0.4827,
+        "pr_auc_lift_over_base_rate": 1.2375,
+        "brier_score": 0.238,
+        "brier_skill_score": 0.0186,
+        "ece_10bin": 0.0587,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            489,
+            2
+          ],
+          [
+            310,
+            4
+          ]
+        ]
+      },
+      "isotonic": {
+        "threshold": 0.5,
+        "base_rate": 0.3901,
+        "accuracy": 0.6373,
+        "precision_high_severity": 0.5705,
+        "recall_high_severity": 0.2834,
+        "f1_high_severity": 0.3787,
+        "macro_f1": 0.5613,
+        "roc_auc": 0.6167,
+        "pr_auc": 0.5188,
+        "pr_auc_lift_over_base_rate": 1.3301,
+        "brier_score": 0.2363,
+        "brier_skill_score": 0.0257,
+        "ece_10bin": 0.0905,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            424,
+            67
+          ],
+          [
+            225,
+            89
+          ]
+        ]
+      }
+    },
+    "hist_gradient_boosting": {
+      "raw": {
+        "threshold": 0.5,
+        "base_rate": 0.3901,
+        "accuracy": 0.5839,
+        "precision_high_severity": 0.4718,
+        "recall_high_severity": 0.5605,
+        "f1_high_severity": 0.5124,
+        "macro_f1": 0.5747,
+        "roc_auc": 0.607,
+        "pr_auc": 0.5056,
+        "pr_auc_lift_over_base_rate": 1.2962,
+        "brier_score": 0.2431,
+        "brier_skill_score": -0.0023,
+        "ece_10bin": 0.1182,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            294,
+            197
+          ],
+          [
+            138,
+            176
+          ]
+        ]
+      },
+      "sigmoid": {
+        "threshold": 0.5,
+        "base_rate": 0.3901,
+        "accuracy": 0.6112,
+        "precision_high_severity": 0.5152,
+        "recall_high_severity": 0.0541,
+        "f1_high_severity": 0.098,
+        "macro_f1": 0.4251,
+        "roc_auc": 0.562,
+        "pr_auc": 0.4419,
+        "pr_auc_lift_over_base_rate": 1.1329,
+        "brier_score": 0.2407,
+        "brier_skill_score": 0.0075,
+        "ece_10bin": 0.069,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            475,
+            16
+          ],
+          [
+            297,
+            17
+          ]
+        ]
+      },
+      "isotonic": {
+        "threshold": 0.5,
+        "base_rate": 0.3901,
+        "accuracy": 0.6186,
+        "precision_high_severity": 0.5193,
+        "recall_high_severity": 0.2994,
+        "f1_high_severity": 0.3798,
+        "macro_f1": 0.5522,
+        "roc_auc": 0.6066,
+        "pr_auc": 0.5018,
+        "pr_auc_lift_over_base_rate": 1.2865,
+        "brier_score": 0.237,
+        "brier_skill_score": 0.023,
+        "ece_10bin": 0.0962,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            404,
+            87
+          ],
+          [
+            220,
+            94
+          ]
+        ]
+      }
+    }
+  },
+  "internal_protocol_b_val_2013_2018": {
+    "decision_tree": {
+      "sigmoid": {
+        "threshold": 0.5,
+        "base_rate": 0.4583,
+        "accuracy": 0.5482,
+        "precision_high_severity": 0.6,
+        "recall_high_severity": 0.0423,
+        "f1_high_severity": 0.0791,
+        "macro_f1": 0.3899,
+        "roc_auc": 0.5809,
+        "pr_auc": 0.5331,
+        "pr_auc_lift_over_base_rate": 1.1634,
+        "brier_score": 0.2454,
+        "brier_skill_score": 0.0115,
+        "ece_10bin": 0.0185,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1717,
+            42
+          ],
+          [
+            1425,
+            63
+          ]
+        ]
+      },
+      "isotonic": {
+        "threshold": 0.5,
+        "base_rate": 0.4583,
+        "accuracy": 0.6015,
+        "precision_high_severity": 0.6535,
+        "recall_high_severity": 0.2776,
+        "f1_high_severity": 0.3896,
+        "macro_f1": 0.5469,
+        "roc_auc": 0.6117,
+        "pr_auc": 0.5698,
+        "pr_auc_lift_over_base_rate": 1.2434,
+        "brier_score": 0.2394,
+        "brier_skill_score": 0.0356,
+        "ece_10bin": 0.0283,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1540,
+            219
+          ],
+          [
+            1075,
+            413
+          ]
+        ]
+      }
+    },
+    "random_forest": {
+      "sigmoid": {
+        "threshold": 0.5,
+        "base_rate": 0.4583,
+        "accuracy": 0.595,
+        "precision_high_severity": 0.6581,
+        "recall_high_severity": 0.2419,
+        "f1_high_severity": 0.3538,
+        "macro_f1": 0.5294,
+        "roc_auc": 0.6214,
+        "pr_auc": 0.5784,
+        "pr_auc_lift_over_base_rate": 1.2622,
+        "brier_score": 0.2399,
+        "brier_skill_score": 0.0338,
+        "ece_10bin": 0.0307,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1572,
+            187
+          ],
+          [
+            1128,
+            360
+          ]
+        ]
+      },
+      "isotonic": {
+        "threshold": 0.5,
+        "base_rate": 0.4583,
+        "accuracy": 0.6101,
+        "precision_high_severity": 0.6572,
+        "recall_high_severity": 0.3118,
+        "f1_high_severity": 0.423,
+        "macro_f1": 0.5643,
+        "roc_auc": 0.6285,
+        "pr_auc": 0.5895,
+        "pr_auc_lift_over_base_rate": 1.2865,
+        "brier_score": 0.2356,
+        "brier_skill_score": 0.0511,
+        "ece_10bin": 0.0225,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1517,
+            242
+          ],
+          [
+            1024,
+            464
+          ]
+        ]
+      }
+    },
+    "xgboost": {
+      "sigmoid": {
+        "threshold": 0.5,
+        "base_rate": 0.4583,
+        "accuracy": 0.5716,
+        "precision_high_severity": 0.6343,
+        "recall_high_severity": 0.1539,
+        "f1_high_severity": 0.2477,
+        "macro_f1": 0.4741,
+        "roc_auc": 0.607,
+        "pr_auc": 0.5614,
+        "pr_auc_lift_over_base_rate": 1.225,
+        "brier_score": 0.2426,
+        "brier_skill_score": 0.023,
+        "ece_10bin": 0.0196,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1627,
+            132
+          ],
+          [
+            1259,
+            229
+          ]
+        ]
+      },
+      "isotonic": {
+        "threshold": 0.5,
+        "base_rate": 0.4583,
+        "accuracy": 0.6049,
+        "precision_high_severity": 0.6406,
+        "recall_high_severity": 0.3138,
+        "f1_high_severity": 0.4213,
+        "macro_f1": 0.5607,
+        "roc_auc": 0.6252,
+        "pr_auc": 0.5793,
+        "pr_auc_lift_over_base_rate": 1.2641,
+        "brier_score": 0.237,
+        "brier_skill_score": 0.0452,
+        "ece_10bin": 0.0243,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1497,
+            262
+          ],
+          [
+            1021,
+            467
+          ]
+        ]
+      }
+    },
+    "hist_gradient_boosting": {
+      "sigmoid": {
+        "threshold": 0.5,
+        "base_rate": 0.4583,
+        "accuracy": 0.5562,
+        "precision_high_severity": 0.6,
+        "recall_high_severity": 0.0948,
+        "f1_high_severity": 0.1637,
+        "macro_f1": 0.4308,
+        "roc_auc": 0.5781,
+        "pr_auc": 0.5291,
+        "pr_auc_lift_over_base_rate": 1.1545,
+        "brier_score": 0.245,
+        "brier_skill_score": 0.0131,
+        "ece_10bin": 0.0082,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1665,
+            94
+          ],
+          [
+            1347,
+            141
+          ]
+        ]
+      },
+      "isotonic": {
+        "threshold": 0.5,
+        "base_rate": 0.4583,
+        "accuracy": 0.5959,
+        "precision_high_severity": 0.6457,
+        "recall_high_severity": 0.2621,
+        "f1_high_severity": 0.3728,
+        "macro_f1": 0.5374,
+        "roc_auc": 0.6249,
+        "pr_auc": 0.576,
+        "pr_auc_lift_over_base_rate": 1.2569,
+        "brier_score": 0.2386,
+        "brier_skill_score": 0.0389,
+        "ece_10bin": 0.0266,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1545,
+            214
+          ],
+          [
+            1098,
+            390
+          ]
+        ]
+      }
+    }
+  },
+  "global_shap_importance": [
+    {
+      "feature": "vehicle_subtype",
+      "display_name": "Vehicle Subtype",
+      "mean_abs_shap": 0.0206
+    },
+    {
+      "feature": "veh_x_road",
+      "display_name": "Vehicle \u00d7 Road Type Interaction",
+      "mean_abs_shap": 0.02
+    },
+    {
+      "feature": "veh_x_night",
+      "display_name": "Vehicle \u00d7 Night-Time Interaction",
+      "mean_abs_shap": 0.0191
+    },
+    {
+      "feature": "time_of_day",
+      "display_name": "Time of Day (Cyclic)",
+      "mean_abs_shap": 0.0141
+    },
+    {
+      "feature": "vehicle_category",
+      "display_name": "Vehicle Category",
+      "mean_abs_shap": 0.0119
+    },
+    {
+      "feature": "cond_x_weather",
+      "display_name": "Road Alignment \u00d7 Weather Interaction",
+      "mean_abs_shap": 0.0115
+    },
+    {
+      "feature": "road_condition",
+      "display_name": "Road Geometry / Alignment",
+      "mean_abs_shap": 0.0114
+    },
+    {
+      "feature": "is_vulnerable_user",
+      "display_name": "Vulnerable Road User (2W/3W/Cycle/Ped)",
+      "mean_abs_shap": 0.0101
+    },
+    {
+      "feature": "season_month",
+      "display_name": "Month / Season (Cyclic)",
+      "mean_abs_shap": 0.0096
+    },
+    {
+      "feature": "time_bucket",
+      "display_name": "Time-of-Day Window",
+      "mean_abs_shap": 0.0094
+    },
+    {
+      "feature": "weather_condition",
+      "display_name": "Weather Condition",
+      "mean_abs_shap": 0.0047
+    },
+    {
+      "feature": "is_night_or_twilight",
+      "display_name": "Night / Low-Light Window",
+      "mean_abs_shap": 0.0044
+    },
+    {
+      "feature": "day_of_week",
+      "display_name": "Day of Week",
+      "mean_abs_shap": 0.0041
+    },
+    {
+      "feature": "area_type",
+      "display_name": "Area Type (Urban vs Rural Highway)",
+      "mean_abs_shap": 0.0022
+    },
+    {
+      "feature": "road_feature",
+      "display_name": "Road Cross-Section / Lane Configuration",
+      "mean_abs_shap": 0.002
+    },
+    {
+      "feature": "is_rush_hour",
+      "display_name": "Peak Rush-Hour Window",
+      "mean_abs_shap": 0.0018
+    },
+    {
+      "feature": "is_late_night",
+      "display_name": "Late Night (22:00\u201304:59)",
+      "mean_abs_shap": 0.0017
+    },
+    {
+      "feature": "weather_adverse_flag",
+      "display_name": "Adverse Weather Flag",
+      "mean_abs_shap": 0.0015
+    },
+    {
+      "feature": "is_monsoon",
+      "display_name": "Monsoon Season (Jun\u2013Sep)",
+      "mean_abs_shap": 0.0011
+    },
+    {
+      "feature": "is_winter_fog_season",
+      "display_name": "Winter Fog Season (Nov\u2013Jan)",
+      "mean_abs_shap": 0.0011
+    },
+    {
+      "feature": "is_weekend",
+      "display_name": "Weekend Travel",
+      "mean_abs_shap": 0.0009
+    },
+    {
+      "feature": "vehicle_unknown_flag",
+      "display_name": "Unknown Vehicle Type Flag",
+      "mean_abs_shap": 0.0005
+    },
+    {
+      "feature": "month_missing_flag",
+      "display_name": "Missing Month Indicator",
+      "mean_abs_shap": 0.0
+    }
+  ],
+  "artifact_path": "ml/artifacts/severity_pipeline_v2.joblib",
+  "artifact_bytes": 6108942,
+  "bayes_ceiling_note": "With strictly pre-incident coarse NHAI tabular fields (no AADT traffic exposure, no vehicle speed, no driver state, no GPS coordinates, no surface-defect telemetry), the dataset exhibits a genuine signal ceiling around ROC-AUC 0.61-0.63 (PR-AUC lift ~1.25x-1.33x over prevalence). SafeRoute AI therefore explicitly positions this model as a Calibrated Historical Severity Prior layered alongside deterministic OSM road geometry, live Open-Meteo weather, vehicle compatibility rules, and verified community hazards \u2014 never as a standalone accident oracle."
+}

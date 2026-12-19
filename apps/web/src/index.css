@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  --color-teal-deep: #102F36;
+  --color-lime-electric: #E6FF58;
+  --color-blue-icy: #D8EFF0;
+  --color-offwhite-warm: #F4F3E9;
+  --color-olive-muted: #73784A;
+  --color-lavender-soft: #C99BFA;
+
+  /* Semantic Risk Colours — strictly separate from brand accents */
+  --color-risk-low: #16A34A;
+  --color-risk-medium: #D97706;
+  --color-risk-high: #DC2626;
+  --color-risk-unknown: #64748B;
+
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #F4F3E9;
+    color: #102F36;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.topo-bg {
+  background-color: #102F36;
+  background-image:
+    radial-gradient(ellipse at 18% 22%, rgba(230, 255, 88, 0.08) 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 80%, rgba(216, 239, 240, 0.08) 0%, transparent 48%),
+    repeating-radial-gradient(circle at 20% 50%, rgba(216, 239, 240, 0.045) 0, rgba(216, 239, 240, 0.045) 1px, transparent 1px, transparent 36px);
+}
+
+.maplibregl-popup-content {
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+  font-family: var(--font-sans) !important;
+  color: #102F36 !important;
+}

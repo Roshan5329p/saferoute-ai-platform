@@ -1,0 +1,911 @@
+{
+  "generated_at": "2026-12-19T06:18:59.224529+00:00",
+  "source_dataset_doi": "10.5281/zenodo.16946653",
+  "raw_shape": {
+    "rows": 8116,
+    "columns": 13
+  },
+  "dedup_shape": {
+    "rows": 4053,
+    "columns": 13
+  },
+  "clean_rows": 4052,
+  "raw_year_counts_before_filtering": {
+    "2003": 2,
+    "2013": 226,
+    "2014": 548,
+    "2015": 1478,
+    "2016": 1232,
+    "2017": 2484,
+    "2018": 536,
+    "2022": 1188,
+    "2023": 422
+  },
+  "dedup_year_counts_before_filtering": {
+    "2003": 1,
+    "2013": 113,
+    "2014": 274,
+    "2015": 734,
+    "2016": 616,
+    "2017": 1242,
+    "2018": 268,
+    "2022": 594,
+    "2023": 211
+  },
+  "missing_years_explanation": {
+    "missing_years": [
+      2019,
+      2020,
+      2021
+    ],
+    "is_filtering_bug": false,
+    "root_cause": "Verified directly in raw CSV before any filtering: zero rows exist for 2019, 2020, or 2021. The Zenodo ETP_4 dataset merges earlier 2013-2018 concessionaire records (Pune-Solapur NH-9 & Barwa-Adda-Panagarh NH-2) with newer 2022-2023 pulls (Nagpur MH & Chengapally-Walayar TN)."
+  },
+  "base_rates": {
+    "protocol_a_overall": {
+      "rows": 4052,
+      "positive_count": 1802,
+      "base_rate": 0.4447,
+      "constant_prior_brier": 0.2469,
+      "spatial_folds": [
+        {
+          "fold": 1,
+          "train_n": 3241,
+          "train_pos": 1402,
+          "train_base_rate": 0.4326,
+          "val_n": 811,
+          "val_pos": 400,
+          "val_base_rate": 0.4932
+        },
+        {
+          "fold": 2,
+          "train_n": 3241,
+          "train_pos": 1441,
+          "train_base_rate": 0.4446,
+          "val_n": 811,
+          "val_pos": 361,
+          "val_base_rate": 0.4451
+        },
+        {
+          "fold": 3,
+          "train_n": 3242,
+          "train_pos": 1483,
+          "train_base_rate": 0.4574,
+          "val_n": 810,
+          "val_pos": 319,
+          "val_base_rate": 0.3938
+        },
+        {
+          "fold": 4,
+          "train_n": 3242,
+          "train_pos": 1445,
+          "train_base_rate": 0.4457,
+          "val_n": 810,
+          "val_pos": 357,
+          "val_base_rate": 0.4407
+        },
+        {
+          "fold": 5,
+          "train_n": 3242,
+          "train_pos": 1437,
+          "train_base_rate": 0.4432,
+          "val_n": 810,
+          "val_pos": 365,
+          "val_base_rate": 0.4506
+        }
+      ]
+    },
+    "protocol_b_temporal": {
+      "train_2013_2018": {
+        "rows": 3247,
+        "positive_count": 1488,
+        "base_rate": 0.4583
+      },
+      "test_2022_2023": {
+        "rows": 805,
+        "positive_count": 314,
+        "base_rate": 0.3901,
+        "base_rate_drop_pp": -6.82,
+        "dummy_prior_brier_using_train_prior": 0.2426
+      },
+      "by_year": {
+        "2013": {
+          "rows": 113,
+          "high_severity_pos": 50,
+          "high_severity_base_rate": 0.4425,
+          "irc_severity_counts": {
+            "1": 13,
+            "2": 37,
+            "3": 30,
+            "4": 33
+          }
+        },
+        "2014": {
+          "rows": 274,
+          "high_severity_pos": 63,
+          "high_severity_base_rate": 0.2299,
+          "irc_severity_counts": {
+            "1": 23,
+            "2": 40,
+            "3": 146,
+            "4": 65
+          }
+        },
+        "2015": {
+          "rows": 734,
+          "high_severity_pos": 306,
+          "high_severity_base_rate": 0.4169,
+          "irc_severity_counts": {
+            "1": 61,
+            "2": 245,
+            "3": 323,
+            "4": 105
+          }
+        },
+        "2016": {
+          "rows": 616,
+          "high_severity_pos": 322,
+          "high_severity_base_rate": 0.5227,
+          "irc_severity_counts": {
+            "1": 47,
+            "2": 275,
+            "3": 243,
+            "4": 51
+          }
+        },
+        "2017": {
+          "rows": 1242,
+          "high_severity_pos": 612,
+          "high_severity_base_rate": 0.4928,
+          "irc_severity_counts": {
+            "1": 104,
+            "2": 508,
+            "3": 440,
+            "4": 190
+          }
+        },
+        "2018": {
+          "rows": 268,
+          "high_severity_pos": 135,
+          "high_severity_base_rate": 0.5037,
+          "irc_severity_counts": {
+            "1": 27,
+            "2": 108,
+            "3": 65,
+            "4": 68
+          }
+        },
+        "2022": {
+          "rows": 594,
+          "high_severity_pos": 220,
+          "high_severity_base_rate": 0.3704,
+          "irc_severity_counts": {
+            "1": 49,
+            "2": 171,
+            "3": 192,
+            "4": 182
+          }
+        },
+        "2023": {
+          "rows": 211,
+          "high_severity_pos": 94,
+          "high_severity_base_rate": 0.4455,
+          "irc_severity_counts": {
+            "1": 28,
+            "2": 66,
+            "3": 102,
+            "4": 15
+          }
+        }
+      }
+    }
+  },
+  "temporal_shift_psi_2013_2018_vs_2022_2023": {
+    "Day_of_Week": {
+      "psi": 0.0114,
+      "drift_status": "stable",
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "categories": [
+        {
+          "code": "1",
+          "train_pct": 13.34,
+          "train_n": 433,
+          "test_pct": 14.91,
+          "test_n": 120,
+          "psi_contribution": 0.0018
+        },
+        {
+          "code": "2",
+          "train_pct": 13.15,
+          "train_n": 427,
+          "test_pct": 11.18,
+          "test_n": 90,
+          "psi_contribution": 0.0032
+        },
+        {
+          "code": "3",
+          "train_pct": 13.46,
+          "train_n": 437,
+          "test_pct": 13.04,
+          "test_n": 105,
+          "psi_contribution": 0.0001
+        },
+        {
+          "code": "4",
+          "train_pct": 15.15,
+          "train_n": 492,
+          "test_pct": 16.02,
+          "test_n": 129,
+          "psi_contribution": 0.0005
+        },
+        {
+          "code": "5",
+          "train_pct": 14.54,
+          "train_n": 472,
+          "test_pct": 15.28,
+          "test_n": 123,
+          "psi_contribution": 0.0004
+        },
+        {
+          "code": "6",
+          "train_pct": 15.92,
+          "train_n": 517,
+          "test_pct": 13.54,
+          "test_n": 109,
+          "psi_contribution": 0.0039
+        },
+        {
+          "code": "7",
+          "train_pct": 14.44,
+          "train_n": 469,
+          "test_pct": 16.02,
+          "test_n": 129,
+          "psi_contribution": 0.0016
+        }
+      ]
+    },
+    "Accident_Location_A": {
+      "psi": 0.1409,
+      "drift_status": "moderate_shift",
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "categories": [
+        {
+          "code": "1",
+          "train_pct": 15.71,
+          "train_n": 510,
+          "test_pct": 4.84,
+          "test_n": 39,
+          "psi_contribution": 0.1278
+        },
+        {
+          "code": "2",
+          "train_pct": 84.29,
+          "train_n": 2737,
+          "test_pct": 95.16,
+          "test_n": 766,
+          "psi_contribution": 0.0132
+        }
+      ]
+    },
+    "Accident_Location_A_Chainage_km_RoadSide": {
+      "psi": 0.0091,
+      "drift_status": "stable",
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "categories": [
+        {
+          "code": "1",
+          "train_pct": 50.35,
+          "train_n": 1635,
+          "test_pct": 45.59,
+          "test_n": 367,
+          "psi_contribution": 0.0047
+        },
+        {
+          "code": "2",
+          "train_pct": 49.65,
+          "train_n": 1612,
+          "test_pct": 54.41,
+          "test_n": 438,
+          "psi_contribution": 0.0044
+        }
+      ]
+    },
+    "Road_Feature_E": {
+      "psi": 1.4574,
+      "drift_status": "severe_shift",
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "categories": [
+        {
+          "code": "1",
+          "train_pct": 0.89,
+          "train_n": 29,
+          "test_pct": 0.0,
+          "test_n": 0,
+          "psi_contribution": 0.0397
+        },
+        {
+          "code": "2",
+          "train_pct": 18.29,
+          "train_n": 594,
+          "test_pct": 0.0,
+          "test_n": 0,
+          "psi_contribution": 1.3734
+        },
+        {
+          "code": "3",
+          "train_pct": 0.12,
+          "train_n": 4,
+          "test_pct": 0.0,
+          "test_n": 0,
+          "psi_contribution": 0.0028
+        },
+        {
+          "code": "4",
+          "train_pct": 80.69,
+          "train_n": 2620,
+          "test_pct": 100.0,
+          "test_n": 805,
+          "psi_contribution": 0.0414
+        }
+      ]
+    },
+    "Road_Condition_F": {
+      "psi": 1.3232,
+      "drift_status": "severe_shift",
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "categories": [
+        {
+          "code": "1",
+          "train_pct": 79.74,
+          "train_n": 2589,
+          "test_pct": 100.0,
+          "test_n": 805,
+          "psi_contribution": 0.0459
+        },
+        {
+          "code": "2",
+          "train_pct": 8.78,
+          "train_n": 285,
+          "test_pct": 0.0,
+          "test_n": 0,
+          "psi_contribution": 0.5942
+        },
+        {
+          "code": "3",
+          "train_pct": 2.22,
+          "train_n": 72,
+          "test_pct": 0.0,
+          "test_n": 0,
+          "psi_contribution": 0.1192
+        },
+        {
+          "code": "4",
+          "train_pct": 7.55,
+          "train_n": 245,
+          "test_pct": 0.0,
+          "test_n": 0,
+          "psi_contribution": 0.4993
+        },
+        {
+          "code": "5",
+          "train_pct": 0.55,
+          "train_n": 18,
+          "test_pct": 0.0,
+          "test_n": 0,
+          "psi_contribution": 0.0219
+        },
+        {
+          "code": "6",
+          "train_pct": 0.46,
+          "train_n": 15,
+          "test_pct": 0.0,
+          "test_n": 0,
+          "psi_contribution": 0.0173
+        },
+        {
+          "code": "7",
+          "train_pct": 0.18,
+          "train_n": 6,
+          "test_pct": 0.0,
+          "test_n": 0,
+          "psi_contribution": 0.0051
+        },
+        {
+          "code": "8",
+          "train_pct": 0.52,
+          "train_n": 17,
+          "test_pct": 0.0,
+          "test_n": 0,
+          "psi_contribution": 0.0203
+        }
+      ]
+    },
+    "Weather_Conditions_H": {
+      "psi": 1.8104,
+      "drift_status": "severe_shift",
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "categories": [
+        {
+          "code": "1",
+          "train_pct": 58.89,
+          "train_n": 1912,
+          "test_pct": 93.79,
+          "test_n": 755,
+          "psi_contribution": 0.1625
+        },
+        {
+          "code": "10",
+          "train_pct": 6.65,
+          "train_n": 216,
+          "test_pct": 0.0,
+          "test_n": 0,
+          "psi_contribution": 0.4318
+        },
+        {
+          "code": "11",
+          "train_pct": 1.02,
+          "train_n": 33,
+          "test_pct": 0.0,
+          "test_n": 0,
+          "psi_contribution": 0.0465
+        },
+        {
+          "code": "12",
+          "train_pct": 0.74,
+          "train_n": 24,
+          "test_pct": 0.0,
+          "test_n": 0,
+          "psi_contribution": 0.0314
+        },
+        {
+          "code": "2",
+          "train_pct": 18.26,
+          "train_n": 593,
+          "test_pct": 0.5,
+          "test_n": 4,
+          "psi_contribution": 0.6403
+        },
+        {
+          "code": "3",
+          "train_pct": 6.71,
+          "train_n": 218,
+          "test_pct": 1.49,
+          "test_n": 12,
+          "psi_contribution": 0.0786
+        },
+        {
+          "code": "4",
+          "train_pct": 2.77,
+          "train_n": 90,
+          "test_pct": 0.12,
+          "test_n": 1,
+          "psi_contribution": 0.0822
+        },
+        {
+          "code": "5",
+          "train_pct": 0.34,
+          "train_n": 11,
+          "test_pct": 4.1,
+          "test_n": 33,
+          "psi_contribution": 0.0938
+        },
+        {
+          "code": "6",
+          "train_pct": 0.03,
+          "train_n": 1,
+          "test_pct": 0.0,
+          "test_n": 0,
+          "psi_contribution": 0.0002
+        },
+        {
+          "code": "7",
+          "train_pct": 0.22,
+          "train_n": 7,
+          "test_pct": 0.0,
+          "test_n": 0,
+          "psi_contribution": 0.0063
+        },
+        {
+          "code": "8",
+          "train_pct": 1.48,
+          "train_n": 48,
+          "test_pct": 0.0,
+          "test_n": 0,
+          "psi_contribution": 0.0734
+        },
+        {
+          "code": "9",
+          "train_pct": 2.89,
+          "train_n": 94,
+          "test_pct": 0.0,
+          "test_n": 0,
+          "psi_contribution": 0.1635
+        }
+      ]
+    },
+    "Vehicle_Type_Involved_J_V1": {
+      "psi": 0.4752,
+      "drift_status": "severe_shift",
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "categories": [
+        {
+          "code": "1",
+          "train_pct": 20.82,
+          "train_n": 676,
+          "test_pct": 30.93,
+          "test_n": 249,
+          "psi_contribution": 0.04
+        },
+        {
+          "code": "10",
+          "train_pct": 0.92,
+          "train_n": 30,
+          "test_pct": 1.99,
+          "test_n": 16,
+          "psi_contribution": 0.0081
+        },
+        {
+          "code": "11",
+          "train_pct": 8.75,
+          "train_n": 284,
+          "test_pct": 9.57,
+          "test_n": 77,
+          "psi_contribution": 0.0007
+        },
+        {
+          "code": "12",
+          "train_pct": 0.22,
+          "train_n": 7,
+          "test_pct": 0.25,
+          "test_n": 2,
+          "psi_contribution": 0.0
+        },
+        {
+          "code": "14",
+          "train_pct": 1.51,
+          "train_n": 49,
+          "test_pct": 4.1,
+          "test_n": 33,
+          "psi_contribution": 0.0259
+        },
+        {
+          "code": "15",
+          "train_pct": 0.68,
+          "train_n": 22,
+          "test_pct": 2.86,
+          "test_n": 23,
+          "psi_contribution": 0.0314
+        },
+        {
+          "code": "2",
+          "train_pct": 0.62,
+          "train_n": 20,
+          "test_pct": 0.25,
+          "test_n": 2,
+          "psi_contribution": 0.0033
+        },
+        {
+          "code": "3",
+          "train_pct": 2.8,
+          "train_n": 91,
+          "test_pct": 1.86,
+          "test_n": 15,
+          "psi_contribution": 0.0038
+        },
+        {
+          "code": "4",
+          "train_pct": 0.31,
+          "train_n": 10,
+          "test_pct": 0.0,
+          "test_n": 0,
+          "psi_contribution": 0.0102
+        },
+        {
+          "code": "5",
+          "train_pct": 29.41,
+          "train_n": 955,
+          "test_pct": 14.41,
+          "test_n": 116,
+          "psi_contribution": 0.107
+        },
+        {
+          "code": "6",
+          "train_pct": 27.19,
+          "train_n": 883,
+          "test_pct": 26.46,
+          "test_n": 213,
+          "psi_contribution": 0.0002
+        },
+        {
+          "code": "7",
+          "train_pct": 1.2,
+          "train_n": 39,
+          "test_pct": 1.86,
+          "test_n": 15,
+          "psi_contribution": 0.0029
+        },
+        {
+          "code": "8",
+          "train_pct": 0.92,
+          "train_n": 30,
+          "test_pct": 5.34,
+          "test_n": 43,
+          "psi_contribution": 0.0775
+        },
+        {
+          "code": "9",
+          "train_pct": 4.65,
+          "train_n": 151,
+          "test_pct": 0.12,
+          "test_n": 1,
+          "psi_contribution": 0.164
+        }
+      ]
+    },
+    "month": {
+      "psi": 0.9973,
+      "drift_status": "severe_shift",
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "categories": [
+        {
+          "code": "1",
+          "train_pct": 9.42,
+          "train_n": 306,
+          "test_pct": 1.99,
+          "test_n": 16,
+          "psi_contribution": 0.1157
+        },
+        {
+          "code": "10",
+          "train_pct": 8.35,
+          "train_n": 271,
+          "test_pct": 4.72,
+          "test_n": 38,
+          "psi_contribution": 0.0207
+        },
+        {
+          "code": "11",
+          "train_pct": 7.82,
+          "train_n": 254,
+          "test_pct": 3.35,
+          "test_n": 27,
+          "psi_contribution": 0.0378
+        },
+        {
+          "code": "12",
+          "train_pct": 8.44,
+          "train_n": 274,
+          "test_pct": 1.99,
+          "test_n": 16,
+          "psi_contribution": 0.0933
+        },
+        {
+          "code": "2",
+          "train_pct": 6.84,
+          "train_n": 222,
+          "test_pct": 6.09,
+          "test_n": 49,
+          "psi_contribution": 0.0009
+        },
+        {
+          "code": "3",
+          "train_pct": 8.78,
+          "train_n": 285,
+          "test_pct": 3.11,
+          "test_n": 25,
+          "psi_contribution": 0.0589
+        },
+        {
+          "code": "4",
+          "train_pct": 9.82,
+          "train_n": 319,
+          "test_pct": 2.11,
+          "test_n": 17,
+          "psi_contribution": 0.1186
+        },
+        {
+          "code": "5",
+          "train_pct": 10.63,
+          "train_n": 345,
+          "test_pct": 2.61,
+          "test_n": 21,
+          "psi_contribution": 0.1126
+        },
+        {
+          "code": "6",
+          "train_pct": 9.42,
+          "train_n": 306,
+          "test_pct": 21.74,
+          "test_n": 175,
+          "psi_contribution": 0.1029
+        },
+        {
+          "code": "7",
+          "train_pct": 6.84,
+          "train_n": 222,
+          "test_pct": 25.47,
+          "test_n": 205,
+          "psi_contribution": 0.245
+        },
+        {
+          "code": "8",
+          "train_pct": 6.25,
+          "train_n": 203,
+          "test_pct": 11.06,
+          "test_n": 89,
+          "psi_contribution": 0.0274
+        },
+        {
+          "code": "9",
+          "train_pct": 7.39,
+          "train_n": 240,
+          "test_pct": 15.78,
+          "test_n": 127,
+          "psi_contribution": 0.0636
+        }
+      ]
+    },
+    "is_night": {
+      "psi": 0.019,
+      "drift_status": "stable",
+      "train_missing_rate": 0.0,
+      "test_missing_rate": 0.0,
+      "categories": [
+        {
+          "code": "0",
+          "train_pct": 49.77,
+          "train_n": 1616,
+          "test_pct": 56.65,
+          "test_n": 456,
+          "psi_contribution": 0.0089
+        },
+        {
+          "code": "1",
+          "train_pct": 50.23,
+          "train_n": 1631,
+          "test_pct": 43.35,
+          "test_n": 349,
+          "psi_contribution": 0.0101
+        }
+      ]
+    }
+  },
+  "why_pr_auc_dropped_and_recall_jumped": "PR-AUC baseline equals class prevalence: base rate dropped 6.82 pp from 45.83% (2013-2018) to 39.01% (2022-2023), mechanically pulling PR-AUC down from ~0.566 to ~0.499 even at similar ranking lift (~1.27x-1.33x). Meanwhile, in 2022-2023, 100% of rows are coded Road_Feature_E=4 (4+ lane divided) and Road_Condition_F=1 (straight) \u2014 both categories had elevated 48-49% severity rates in 2013-2018 \u2014 plus higher class_weight=balanced sensitivity pushed predicted scores upward, driving High-Severity Recall from 0.498 to 0.666 while depressing precision.",
+  "geospatial_osm_join_feasibility": {
+    "joined_to_historical_csv": false,
+    "reason": "The Zenodo ETP_4 CSV contains only linear chainage_km and NO WGS84 latitude/longitude or highway identifier column; multiple corridors overlap in chainage range (e.g., 2022 Nagpur vs other stretches). OSM road geometry features (curvature, lanes, junction density, bridges) will be extracted from real OSM corridors in Phase 4 and layered deterministically alongside this calibrated ML severity prior in PostGIS."
+  },
+  "column_inventory": [
+    {
+      "raw_column": "Date",
+      "used_in_v1": "No (only parsed for year split & dropped)",
+      "used_in_v2": "YES \u2014 extracted month_sin, month_cos, is_monsoon, is_winter_fog_season (raw year STILL excluded to avoid temporal memorization)",
+      "disposition": "partially_unlocked_pre_incident"
+    },
+    {
+      "raw_column": "Day_of_Week",
+      "used_in_v1": "Yes (day_of_week, is_weekend)",
+      "used_in_v2": "Yes (day_of_week, is_weekend)",
+      "disposition": "pre_incident"
+    },
+    {
+      "raw_column": "Time_of_Accident",
+      "used_in_v1": "Yes (hour_sin, hour_cos, is_night_or_twilight)",
+      "used_in_v2": "Yes + upgraded (time_bucket, is_late_night, is_rush_hour)",
+      "disposition": "pre_incident_upgraded"
+    },
+    {
+      "raw_column": "Accident_Location_A",
+      "used_in_v1": "Yes (area_type)",
+      "used_in_v2": "Yes (area_type)",
+      "disposition": "pre_incident"
+    },
+    {
+      "raw_column": "Accident_Location_A_Chainage_km",
+      "used_in_v1": "No (spatial CV grouping only)",
+      "used_in_v2": "No (spatial CV grouping only \u2014 prevents km-post memorization)",
+      "disposition": "excluded_spatial_id"
+    },
+    {
+      "raw_column": "Accident_Location_A_Chainage_km_RoadSide",
+      "used_in_v1": "No",
+      "used_in_v2": "No (post-hoc crash side / corridor-specific marker)",
+      "disposition": "excluded_not_navigable"
+    },
+    {
+      "raw_column": "Accident_Severity_C",
+      "used_in_v1": "Target (1/2 vs 3/4)",
+      "used_in_v2": "Target (1/2 vs 3/4)",
+      "disposition": "target_variable"
+    },
+    {
+      "raw_column": "Causes_D",
+      "used_in_v1": "No (leakage)",
+      "used_in_v2": "No \u2014 post-crash police attribution (strict leakage)",
+      "disposition": "excluded_leakage"
+    },
+    {
+      "raw_column": "Road_Feature_E",
+      "used_in_v1": "Yes (road_feature)",
+      "used_in_v2": "Yes + interaction (veh_x_road)",
+      "disposition": "pre_incident_upgraded"
+    },
+    {
+      "raw_column": "Road_Condition_F",
+      "used_in_v1": "Yes (road_condition)",
+      "used_in_v2": "Yes + interaction (cond_x_weather)",
+      "disposition": "pre_incident_upgraded"
+    },
+    {
+      "raw_column": "Weather_Conditions_H",
+      "used_in_v1": "Yes (weather_condition)",
+      "used_in_v2": "Yes + weather_adverse_flag + cond_x_weather",
+      "disposition": "pre_incident_upgraded"
+    },
+    {
+      "raw_column": "Vehicle_Type_Involved_J_V1",
+      "used_in_v1": "Coarse 5-bucket vehicle_category only",
+      "used_in_v2": "YES \u2014 unlocked 14-code vehicle_subtype (smoothed OOF TE), is_vulnerable_user, vehicle_unknown_flag, veh_x_road, veh_x_night",
+      "disposition": "pre_incident_upgraded"
+    },
+    {
+      "raw_column": "Vehicle_Type_Involved_J_V2",
+      "used_in_v1": "No (75.8% missing & post-crash collision partner)",
+      "used_in_v2": "No \u2014 second vehicle involved is unknown before a crash occurs (strict leakage)",
+      "disposition": "excluded_leakage"
+    }
+  ],
+  "v1_feature_list": [
+    "area_type",
+    "road_feature",
+    "road_condition",
+    "weather_condition",
+    "vehicle_category",
+    "hour_sin",
+    "hour_cos",
+    "is_night_or_twilight",
+    "day_of_week",
+    "is_weekend"
+  ],
+  "v2_feature_list": {
+    "categorical_ohe": [
+      "area_type",
+      "road_feature",
+      "road_condition",
+      "weather_condition",
+      "vehicle_category",
+      "time_bucket"
+    ],
+    "categorical_oof_target_encoded": [
+      "vehicle_subtype",
+      "veh_x_road",
+      "veh_x_night",
+      "cond_x_weather"
+    ],
+    "numeric_and_flags": [
+      "hour_sin",
+      "hour_cos",
+      "month_sin",
+      "month_cos",
+      "month_missing_flag",
+      "is_night_or_twilight",
+      "is_late_night",
+      "is_rush_hour",
+      "day_of_week",
+      "is_weekend",
+      "is_monsoon",
+      "is_winter_fog_season",
+      "vehicle_unknown_flag",
+      "weather_adverse_flag",
+      "is_vulnerable_user"
+    ]
+  }
+}

@@ -1,0 +1,796 @@
+{
+  "source": "Tamil Nadu Police District Accident Summary (2020-2021 mirror)",
+  "source_url": "https://raw.githubusercontent.com/T-Mohamed-Shafeek/Data-Analysis-on-Tamil-Nadu-Road-Accidents/main/updated_dataset.csv",
+  "license": "MIT (mirror of TN police district statistics)",
+  "note": "Macro epidemiological context only (district centroids). NOT used for segment-level ML training or route risk scoring.",
+  "district_count": 43,
+  "statewide_totals": {
+    "fatal_2020": 13867,
+    "fatal_2021": 14746,
+    "nonfatal_2020": 35974,
+    "nonfatal_2021": 40935,
+    "total_accidents_2020_2021": 105522,
+    "death_by_twowheelers_2021": 6493,
+    "death_by_carsjeeps_2021": 3728,
+    "death_by_buses_2021": 991,
+    "death_by_lorries_2021": 2191,
+    "death_by_threewheelers_2021": 307,
+    "death_by_others_2021": 1673
+  },
+  "districts": [
+    {
+      "district": "Chennai City",
+      "latitude": 13.0836939,
+      "longitude": 80.270186,
+      "fatal_2020": 885,
+      "fatal_2021": 975,
+      "nonfatal_2020": 3502,
+      "nonfatal_2021": 4059,
+      "total_accidents_2020_2021": 9421,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 464,
+        "car_jeep": 181,
+        "bus": 69,
+        "lorry": 156,
+        "three_wheeler": 35,
+        "other": 93
+      }
+    },
+    {
+      "district": "Cuddalore",
+      "latitude": 11.74269375,
+      "longitude": 79.75030644171935,
+      "fatal_2020": 488,
+      "fatal_2021": 525,
+      "nonfatal_2020": 2145,
+      "nonfatal_2021": 2402,
+      "total_accidents_2020_2021": 5560,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 221,
+        "car_jeep": 135,
+        "bus": 39,
+        "lorry": 89,
+        "three_wheeler": 6,
+        "other": 60
+      }
+    },
+    {
+      "district": "Villupuram",
+      "latitude": 11.950683699999999,
+      "longitude": 79.51214092955834,
+      "fatal_2020": 507,
+      "fatal_2021": 503,
+      "nonfatal_2020": 1430,
+      "nonfatal_2021": 1628,
+      "total_accidents_2020_2021": 4068,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 209,
+        "car_jeep": 131,
+        "bus": 39,
+        "lorry": 70,
+        "three_wheeler": 9,
+        "other": 62
+      }
+    },
+    {
+      "district": "Tirupur",
+      "latitude": 11.1671878,
+      "longitude": 77.3472673,
+      "fatal_2020": 619,
+      "fatal_2021": 624,
+      "nonfatal_2020": 1357,
+      "nonfatal_2021": 1437,
+      "total_accidents_2020_2021": 4037,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 280,
+        "car_jeep": 199,
+        "bus": 31,
+        "lorry": 88,
+        "three_wheeler": 6,
+        "other": 47
+      }
+    },
+    {
+      "district": "Coimbatore",
+      "latitude": 11.0018115,
+      "longitude": 76.9628425,
+      "fatal_2020": 655,
+      "fatal_2021": 593,
+      "nonfatal_2020": 1303,
+      "nonfatal_2021": 1333,
+      "total_accidents_2020_2021": 3884,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 279,
+        "car_jeep": 154,
+        "bus": 29,
+        "lorry": 87,
+        "three_wheeler": 9,
+        "other": 49
+      }
+    },
+    {
+      "district": "Salem",
+      "latitude": 44.9391565,
+      "longitude": -123.033121,
+      "fatal_2020": 514,
+      "fatal_2021": 559,
+      "nonfatal_2020": 1249,
+      "nonfatal_2021": 1363,
+      "total_accidents_2020_2021": 3685,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 242,
+        "car_jeep": 167,
+        "bus": 20,
+        "lorry": 104,
+        "three_wheeler": 1,
+        "other": 38
+      }
+    },
+    {
+      "district": "Erode",
+      "latitude": 11.369204400000001,
+      "longitude": 77.67662686841793,
+      "fatal_2020": 537,
+      "fatal_2021": 494,
+      "nonfatal_2020": 1268,
+      "nonfatal_2021": 1358,
+      "total_accidents_2020_2021": 3657,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 236,
+        "car_jeep": 160,
+        "bus": 20,
+        "lorry": 67,
+        "three_wheeler": 1,
+        "other": 41
+      }
+    },
+    {
+      "district": "Thanjavur",
+      "latitude": 10.7860267,
+      "longitude": 79.1381497,
+      "fatal_2020": 445,
+      "fatal_2021": 416,
+      "nonfatal_2020": 1261,
+      "nonfatal_2021": 1433,
+      "total_accidents_2020_2021": 3555,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 222,
+        "car_jeep": 88,
+        "bus": 37,
+        "lorry": 34,
+        "three_wheeler": 4,
+        "other": 46
+      }
+    },
+    {
+      "district": "Krishnagiri",
+      "latitude": 12.5188835,
+      "longitude": 78.2206536,
+      "fatal_2020": 543,
+      "fatal_2021": 543,
+      "nonfatal_2020": 1051,
+      "nonfatal_2021": 1191,
+      "total_accidents_2020_2021": 3328,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 184,
+        "car_jeep": 123,
+        "bus": 31,
+        "lorry": 137,
+        "three_wheeler": 8,
+        "other": 106
+      }
+    },
+    {
+      "district": "Dindigul",
+      "latitude": 10.3303299,
+      "longitude": 78.0673979084697,
+      "fatal_2020": 455,
+      "fatal_2021": 509,
+      "nonfatal_2020": 1068,
+      "nonfatal_2021": 1238,
+      "total_accidents_2020_2021": 3270,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 152,
+        "car_jeep": 183,
+        "bus": 48,
+        "lorry": 85,
+        "three_wheeler": 8,
+        "other": 63
+      }
+    },
+    {
+      "district": "Namakkal",
+      "latitude": 11.284224850000001,
+      "longitude": 78.16615283668403,
+      "fatal_2020": 384,
+      "fatal_2021": 413,
+      "nonfatal_2020": 1135,
+      "nonfatal_2021": 1321,
+      "total_accidents_2020_2021": 3253,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 171,
+        "car_jeep": 130,
+        "bus": 24,
+        "lorry": 52,
+        "three_wheeler": 3,
+        "other": 42
+      }
+    },
+    {
+      "district": "Madurai",
+      "latitude": 9.9261153,
+      "longitude": 78.1140983,
+      "fatal_2020": 420,
+      "fatal_2021": 529,
+      "nonfatal_2020": 1015,
+      "nonfatal_2021": 1136,
+      "total_accidents_2020_2021": 3100,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 217,
+        "car_jeep": 165,
+        "bus": 30,
+        "lorry": 54,
+        "three_wheeler": 20,
+        "other": 71
+      }
+    },
+    {
+      "district": "Tiruchirappalli",
+      "latitude": 10.804973,
+      "longitude": 78.6870296,
+      "fatal_2020": 447,
+      "fatal_2021": 498,
+      "nonfatal_2020": 1042,
+      "nonfatal_2021": 1056,
+      "total_accidents_2020_2021": 3043,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 219,
+        "car_jeep": 121,
+        "bus": 29,
+        "lorry": 56,
+        "three_wheeler": 9,
+        "other": 79
+      }
+    },
+    {
+      "district": "Chengalpattu",
+      "latitude": 12.6840886,
+      "longitude": 79.9836371,
+      "fatal_2020": 426,
+      "fatal_2021": 452,
+      "nonfatal_2020": 922,
+      "nonfatal_2021": 1162,
+      "total_accidents_2020_2021": 2962,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 148,
+        "car_jeep": 94,
+        "bus": 44,
+        "lorry": 74,
+        "three_wheeler": 6,
+        "other": 106
+      }
+    },
+    {
+      "district": "Thiruvannamalai",
+      "latitude": 9.539867,
+      "longitude": 77.6197904,
+      "fatal_2020": 471,
+      "fatal_2021": 490,
+      "nonfatal_2020": 923,
+      "nonfatal_2021": 945,
+      "total_accidents_2020_2021": 2829,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 233,
+        "car_jeep": 107,
+        "bus": 44,
+        "lorry": 70,
+        "three_wheeler": 7,
+        "other": 61
+      }
+    },
+    {
+      "district": "Pudukkottai",
+      "latitude": 10.5,
+      "longitude": 78.833333,
+      "fatal_2020": 315,
+      "fatal_2021": 360,
+      "nonfatal_2020": 872,
+      "nonfatal_2021": 1009,
+      "total_accidents_2020_2021": 2556,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 181,
+        "car_jeep": 99,
+        "bus": 21,
+        "lorry": 39,
+        "three_wheeler": 5,
+        "other": 35
+      }
+    },
+    {
+      "district": "Dharmapuri",
+      "latitude": 12.09680475,
+      "longitude": 78.19304301026716,
+      "fatal_2020": 337,
+      "fatal_2021": 308,
+      "nonfatal_2020": 819,
+      "nonfatal_2021": 932,
+      "total_accidents_2020_2021": 2396,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 139,
+        "car_jeep": 59,
+        "bus": 27,
+        "lorry": 63,
+        "three_wheeler": 3,
+        "other": 26
+      }
+    },
+    {
+      "district": "Kanniyakumari",
+      "latitude": 8.0879641,
+      "longitude": 77.5467414,
+      "fatal_2020": 242,
+      "fatal_2021": 307,
+      "nonfatal_2020": 901,
+      "nonfatal_2021": 918,
+      "total_accidents_2020_2021": 2368,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 161,
+        "car_jeep": 67,
+        "bus": 26,
+        "lorry": 22,
+        "three_wheeler": 16,
+        "other": 29
+      }
+    },
+    {
+      "district": "Tiruvallur",
+      "latitude": 13.13014755,
+      "longitude": 79.92435386254968,
+      "fatal_2020": 328,
+      "fatal_2021": 318,
+      "nonfatal_2020": 715,
+      "nonfatal_2021": 956,
+      "total_accidents_2020_2021": 2317,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 141,
+        "car_jeep": 41,
+        "bus": 9,
+        "lorry": 81,
+        "three_wheeler": 9,
+        "other": 50
+      }
+    },
+    {
+      "district": "Thoothukudi",
+      "latitude": 8.8052602,
+      "longitude": 78.1452745,
+      "fatal_2020": 328,
+      "fatal_2021": 371,
+      "nonfatal_2020": 691,
+      "nonfatal_2021": 882,
+      "total_accidents_2020_2021": 2272,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 167,
+        "car_jeep": 98,
+        "bus": 26,
+        "lorry": 61,
+        "three_wheeler": 4,
+        "other": 38
+      }
+    },
+    {
+      "district": "Virudhunagar",
+      "latitude": 9.5208936,
+      "longitude": 77.8784563961865,
+      "fatal_2020": 352,
+      "fatal_2021": 413,
+      "nonfatal_2020": 643,
+      "nonfatal_2021": 863,
+      "total_accidents_2020_2021": 2271,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 203,
+        "car_jeep": 125,
+        "bus": 27,
+        "lorry": 35,
+        "three_wheeler": 10,
+        "other": 36
+      }
+    },
+    {
+      "district": "Ramanathapuram",
+      "latitude": 9.5,
+      "longitude": 78.5,
+      "fatal_2020": 289,
+      "fatal_2021": 318,
+      "nonfatal_2020": 720,
+      "nonfatal_2021": 789,
+      "total_accidents_2020_2021": 2116,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 149,
+        "car_jeep": 93,
+        "bus": 21,
+        "lorry": 20,
+        "three_wheeler": 8,
+        "other": 44
+      }
+    },
+    {
+      "district": "Karur",
+      "latitude": 10.9301522,
+      "longitude": 78.08485454572889,
+      "fatal_2020": 324,
+      "fatal_2021": 393,
+      "nonfatal_2020": 656,
+      "nonfatal_2021": 718,
+      "total_accidents_2020_2021": 2091,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 174,
+        "car_jeep": 115,
+        "bus": 24,
+        "lorry": 60,
+        "three_wheeler": 1,
+        "other": 39
+      }
+    },
+    {
+      "district": "Kallakurichi",
+      "latitude": 11.7406259,
+      "longitude": 78.9637131,
+      "fatal_2020": 283,
+      "fatal_2021": 255,
+      "nonfatal_2020": 608,
+      "nonfatal_2021": 815,
+      "total_accidents_2020_2021": 1961,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 95,
+        "car_jeep": 73,
+        "bus": 21,
+        "lorry": 50,
+        "three_wheeler": 8,
+        "other": 28
+      }
+    },
+    {
+      "district": "Kancheepuram",
+      "latitude": 12.87960515,
+      "longitude": 79.70427615297989,
+      "fatal_2020": 293,
+      "fatal_2021": 233,
+      "nonfatal_2020": 616,
+      "nonfatal_2021": 677,
+      "total_accidents_2020_2021": 1819,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 57,
+        "car_jeep": 36,
+        "bus": 23,
+        "lorry": 66,
+        "three_wheeler": 8,
+        "other": 50
+      }
+    },
+    {
+      "district": "Sivagangai",
+      "latitude": 9.9650599,
+      "longitude": 78.7204283237222,
+      "fatal_2020": 284,
+      "fatal_2021": 320,
+      "nonfatal_2020": 530,
+      "nonfatal_2021": 641,
+      "total_accidents_2020_2021": 1775,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 171,
+        "car_jeep": 88,
+        "bus": 20,
+        "lorry": 26,
+        "three_wheeler": 3,
+        "other": 29
+      }
+    },
+    {
+      "district": "Theni",
+      "latitude": 9.969664300000002,
+      "longitude": 77.47420048524822,
+      "fatal_2020": 202,
+      "fatal_2021": 226,
+      "nonfatal_2020": 607,
+      "nonfatal_2021": 734,
+      "total_accidents_2020_2021": 1769,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 91,
+        "car_jeep": 67,
+        "bus": 19,
+        "lorry": 25,
+        "three_wheeler": 13,
+        "other": 24
+      }
+    },
+    {
+      "district": "Tenkasi",
+      "latitude": 9.031895800000001,
+      "longitude": 77.36536124793122,
+      "fatal_2020": 143,
+      "fatal_2021": 225,
+      "nonfatal_2020": 628,
+      "nonfatal_2021": 754,
+      "total_accidents_2020_2021": 1750,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 91,
+        "car_jeep": 60,
+        "bus": 15,
+        "lorry": 41,
+        "three_wheeler": 11,
+        "other": 19
+      }
+    },
+    {
+      "district": "Nagapattinam",
+      "latitude": 10.805627600000001,
+      "longitude": 79.824659783024,
+      "fatal_2020": 184,
+      "fatal_2021": 220,
+      "nonfatal_2020": 534,
+      "nonfatal_2021": 804,
+      "total_accidents_2020_2021": 1742,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 127,
+        "car_jeep": 36,
+        "bus": 15,
+        "lorry": 33,
+        "three_wheeler": 6,
+        "other": 8
+      }
+    },
+    {
+      "district": "Ranipettai",
+      "latitude": 12.9292452,
+      "longitude": 79.3321712,
+      "fatal_2020": 240,
+      "fatal_2021": 239,
+      "nonfatal_2020": 567,
+      "nonfatal_2021": 594,
+      "total_accidents_2020_2021": 1640,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 114,
+        "car_jeep": 34,
+        "bus": 16,
+        "lorry": 45,
+        "three_wheeler": 2,
+        "other": 31
+      }
+    },
+    {
+      "district": "Tirunelveli",
+      "latitude": 8.7284271,
+      "longitude": 77.7112925,
+      "fatal_2020": 210,
+      "fatal_2021": 265,
+      "nonfatal_2020": 524,
+      "nonfatal_2021": 622,
+      "total_accidents_2020_2021": 1621,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 113,
+        "car_jeep": 88,
+        "bus": 12,
+        "lorry": 24,
+        "three_wheeler": 12,
+        "other": 30
+      }
+    },
+    {
+      "district": "Coimbatore City",
+      "latitude": 11.0018115,
+      "longitude": 76.9628425,
+      "fatal_2020": 187,
+      "fatal_2021": 232,
+      "nonfatal_2020": 520,
+      "nonfatal_2021": 634,
+      "total_accidents_2020_2021": 1573,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 103,
+        "car_jeep": 48,
+        "bus": 19,
+        "lorry": 34,
+        "three_wheeler": 9,
+        "other": 21
+      }
+    },
+    {
+      "district": "Vellore",
+      "latitude": 12.7948109,
+      "longitude": 79.0006410968549,
+      "fatal_2020": 222,
+      "fatal_2021": 238,
+      "nonfatal_2020": 503,
+      "nonfatal_2021": 581,
+      "total_accidents_2020_2021": 1544,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 113,
+        "car_jeep": 39,
+        "bus": 15,
+        "lorry": 41,
+        "three_wheeler": 11,
+        "other": 27
+      }
+    },
+    {
+      "district": "Thirupathur",
+      "latitude": 10.59635,
+      "longitude": 79.56857,
+      "fatal_2020": 196,
+      "fatal_2021": 218,
+      "nonfatal_2020": 519,
+      "nonfatal_2021": 491,
+      "total_accidents_2020_2021": 1424,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 105,
+        "car_jeep": 50,
+        "bus": 8,
+        "lorry": 28,
+        "three_wheeler": 6,
+        "other": 29
+      }
+    },
+    {
+      "district": "Salem City",
+      "latitude": 44.9391565,
+      "longitude": -123.033121,
+      "fatal_2020": 151,
+      "fatal_2021": 147,
+      "nonfatal_2020": 473,
+      "nonfatal_2021": 537,
+      "total_accidents_2020_2021": 1308,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 59,
+        "car_jeep": 35,
+        "bus": 13,
+        "lorry": 28,
+        "three_wheeler": 1,
+        "other": 13
+      }
+    },
+    {
+      "district": "Thiruvarur",
+      "latitude": 10.73618605,
+      "longitude": 79.63318659437627,
+      "fatal_2020": 154,
+      "fatal_2021": 162,
+      "nonfatal_2020": 498,
+      "nonfatal_2021": 459,
+      "total_accidents_2020_2021": 1273,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 88,
+        "car_jeep": 34,
+        "bus": 9,
+        "lorry": 24,
+        "three_wheeler": 5,
+        "other": 8
+      }
+    },
+    {
+      "district": "Tirupur City",
+      "latitude": 11.1017815,
+      "longitude": 77.345192,
+      "fatal_2020": 124,
+      "fatal_2021": 144,
+      "nonfatal_2020": 500,
+      "nonfatal_2021": 498,
+      "total_accidents_2020_2021": 1266,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 77,
+        "car_jeep": 32,
+        "bus": 9,
+        "lorry": 25,
+        "three_wheeler": 4,
+        "other": 0
+      }
+    },
+    {
+      "district": "Madurai City",
+      "latitude": 9.9261153,
+      "longitude": 78.1140983,
+      "fatal_2020": 158,
+      "fatal_2021": 152,
+      "nonfatal_2020": 372,
+      "nonfatal_2021": 466,
+      "total_accidents_2020_2021": 1148,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 65,
+        "car_jeep": 29,
+        "bus": 16,
+        "lorry": 12,
+        "three_wheeler": 8,
+        "other": 24
+      }
+    },
+    {
+      "district": "Ariyalur",
+      "latitude": 11.076035950000001,
+      "longitude": 79.11745538182738,
+      "fatal_2020": 146,
+      "fatal_2021": 161,
+      "nonfatal_2020": 325,
+      "nonfatal_2021": 384,
+      "total_accidents_2020_2021": 1016,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 73,
+        "car_jeep": 43,
+        "bus": 10,
+        "lorry": 30,
+        "three_wheeler": 2,
+        "other": 16
+      }
+    },
+    {
+      "district": "Perambalur",
+      "latitude": 11.2287716,
+      "longitude": 78.8182555496278,
+      "fatal_2020": 154,
+      "fatal_2021": 164,
+      "nonfatal_2020": 351,
+      "nonfatal_2021": 347,
+      "total_accidents_2020_2021": 1016,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 73,
+        "car_jeep": 37,
+        "bus": 5,
+        "lorry": 34,
+        "three_wheeler": 0,
+        "other": 24
+      }
+    },
+    {
+      "district": "Tiruchirappalli City",
+      "latitude": 10.804973,
+      "longitude": 78.6870296,
+      "fatal_2020": 127,
+      "fatal_2021": 126,
+      "nonfatal_2020": 271,
+      "nonfatal_2021": 273,
+      "total_accidents_2020_2021": 797,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 43,
+        "car_jeep": 30,
+        "bus": 17,
+        "lorry": 13,
+        "three_wheeler": 3,
+        "other": 24
+      }
+    },
+    {
+      "district": "Tirunelveli  City",
+      "latitude": 8.7284271,
+      "longitude": 77.7112925,
+      "fatal_2020": 72,
+      "fatal_2021": 76,
+      "nonfatal_2020": 208,
+      "nonfatal_2021": 317,
+      "total_accidents_2020_2021": 673,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 31,
+        "car_jeep": 20,
+        "bus": 11,
+        "lorry": 7,
+        "three_wheeler": 6,
+        "other": 5
+      }
+    },
+    {
+      "district": "The Nilgiris",
+      "latitude": 11.4,
+      "longitude": 76.7,
+      "fatal_2020": 26,
+      "fatal_2021": 32,
+      "nonfatal_2020": 132,
+      "nonfatal_2021": 178,
+      "total_accidents_2020_2021": 368,
+      "deaths_2021_by_vehicle": {
+        "two_wheeler": 12,
+        "car_jeep": 14,
+        "bus": 3,
+        "lorry": 1,
+        "three_wheeler": 1,
+        "other": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "generated_at": "2026-12-19T06:19:01.697300+00:00",
+  "primary_dataset_doi": "10.5281/zenodo.16946653",
+  "codebook_reference": "PMCID: PMC12686657 Table tbl0003 + Zenodo 7773156 casualty check",
+  "row_audit": {
+    "raw_rows": 8116,
+    "unique_rows_after_dedup": 4053,
+    "exact_duplicates_removed": 4063,
+    "anomalous_dates_dropped": 1,
+    "anomalous_date_examples": [
+      "24/12/2003"
+    ],
+    "invalid_hours_dropped": 0,
+    "missing_chainage_count": 0,
+    "final_clean_rows": 4052,
+    "unique_spatial_blocks_10km": 85
+  },
+  "target_distribution": {
+    "by_irc_severity": {
+      "Fatal": 352,
+      "Grievous Injury": 1450,
+      "Minor Injury": 1541,
+      "No Injury": 709
+    },
+    "binary_high_severity_count": 1802,
+    "binary_high_severity_rate": 0.4447
+  },
+  "year_distribution": {
+    "2013": 113,
+    "2014": 274,
+    "2015": 734,
+    "2016": 616,
+    "2017": 1242,
+    "2018": 268,
+    "2022": 594,
+    "2023": 211
+  },
+  "corridor_distribution": {
+    "barwa_adda_panagarh_nh2": 1851,
+    "pune_solapur_nh9": 1396,
+    "nagpur_mh": 425,
+    "chengapally_walayar_tn": 211,
+    "nagpur_or_pune_2022": 169
+  },
+  "codebook_severity_verification_7773156": {
+    "1": {
+      "label": "Fatal",
+      "total_rows": 274,
+      "has_fatal_casualty": 274,
+      "has_grievous_casualty": 73,
+      "has_minor_casualty": 30,
+      "has_not_injured": 1
+    },
+    "2": {
+      "label": "Grievous Injury",
+      "total_rows": 1215,
+      "has_fatal_casualty": 1,
+      "has_grievous_casualty": 1214,
+      "has_minor_casualty": 261,
+      "has_not_injured": 5
+    },
+    "3": {
+      "label": "Minor Injury",
+      "total_rows": 1251,
+      "has_fatal_casualty": 1,
+      "has_grievous_casualty": 0,
+      "has_minor_casualty": 1251,
+      "has_not_injured": 1
+    },
+    "4": {
+      "label": "No Injury",
+      "total_rows": 513,
+      "has_fatal_casualty": 0,
+      "has_grievous_casualty": 0,
+      "has_minor_casualty": 0,
+      "has_not_injured": 513
+    }
+  },
+  "high_severity_rates_by_feature": {
+    "area_type": {
+      "rural_highway": {
+        "count": 3503,
+        "high_severity_rate": 0.4333
+      },
+      "urban": {
+        "count": 549,
+        "high_severity_rate": 0.5173
+      }
+    },
+    "road_feature": {
+      "four_plus_divided": {
+        "count": 3425,
+        "high_severity_rate": 0.4558
+      },
+      "two_lane": {
+        "count": 594,
+        "high_severity_rate": 0.3805
+      },
+      "single_lane": {
+        "count": 29,
+        "high_severity_rate": 0.4828
+      },
+      "three_plus_undivided": {
+        "count": 4,
+        "high_severity_rate": 0.25
+      }
+    },
+    "road_condition": {
+      "straight": {
+        "count": 3394,
+        "high_severity_rate": 0.4664
+      },
+      "slight_curve": {
+        "count": 285,
+        "high_severity_rate": 0.3544
+      },
+      "flat": {
+        "count": 245,
+        "high_severity_rate": 0.3429
+      },
+      "sharp_curve": {
+        "count": 72,
+        "high_severity_rate": 0.2778
+      },
+      "gentle_incline": {
+        "count": 18,
+        "high_severity_rate": 0.2778
+      },
+      "dip": {
+        "count": 17,
+        "high_severity_rate": 0.2941
+      },
+      "steep_incline": {
+        "count": 15,
+        "high_severity_rate": 0.1333
+      },
+      "hump": {
+        "count": 6,
+        "high_severity_rate": 0.3333
+      }
+    },
+    "weather_condition": {
+      "clear": {
+        "count": 2667,
+        "high_severity_rate": 0.4631
+      },
+      "fog_mist": {
+        "count": 597,
+        "high_severity_rate": 0.4489
+      },
+      "extreme_heat_cold": {
+        "count": 249,
+        "high_severity_rate": 0.3896
+      },
+      "cloudy": {
+        "count": 230,
+        "high_severity_rate": 0.4043
+      },
+      "wind_dust": {
+        "count": 142,
+        "high_severity_rate": 0.2394
+      },
+      "rain_light": {
+        "count": 91,
+        "high_severity_rate": 0.5604
+      },
+      "rain_heavy": {
+        "count": 45,
+        "high_severity_rate": 0.4222
+      },
+      "other": {
+        "count": 31,
+        "high_severity_rate": 0.1613
+      }
+    },
+    "vehicle_category": {
+      "heavy_vehicle": {
+        "count": 1360,
+        "high_severity_rate": 0.3676
+      },
+      "two_wheeler": {
+        "count": 1096,
+        "high_severity_rate": 0.5155
+      },
+      "car": {
+        "count": 947,
+        "high_severity_rate": 0.3833
+      },
+      "unknown": {
+        "count": 361,
+        "high_severity_rate": 0.4986
+      },
+      "other_vru": {
+        "count": 288,
+        "high_severity_rate": 0.6736
+      }
+    },
+    "is_night_or_twilight": {
+      "0": {
+        "count": 2072,
+        "high_severity_rate": 0.4204
+      },
+      "1": {
+        "count": 1980,
+        "high_severity_rate": 0.4702
+      }
+    },
+    "is_weekend": {
+      "0": {
+        "count": 2901,
+        "high_severity_rate": 0.443
+      },
+      "1": {
+        "count": 1151,
+        "high_severity_rate": 0.4492
+      }
+    }
+  },
+  "modeling_features_pre_incident_only": [
+    "area_type",
+    "road_feature",
+    "road_condition",
+    "weather_condition",
+    "vehicle_category",
+    "hour_sin",
+    "hour_cos",
+    "is_night_or_twilight",
+    "day_of_week",
+    "is_weekend"
+  ],
+  "excluded_leakage_columns": [
+    "Accident_Location_A_Chainage_km",
+    "Accident_Location_A_Chainage_km_RoadSide",
+    "Causes_D",
+    "Date",
+    "Vehicle_Type_Involved_J_V2"
+  ]
+}

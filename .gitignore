@@ -1,0 +1,40 @@
+# Python
+.venv/
+**/.venv/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Web / Expo
+node_modules/
+dist/
+.expo/
+.expo-shared/
+*.log
+
+# Environment / Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Raw & Processed ML data (reproducible via ml/scripts/download_data.py)
+ml/data/raw/*
+!ml/data/raw/.gitkeep
+ml/data/processed/*
+!ml/data/processed/.gitkeep
+
+# Local databases & dev artifacts
+*.db
+*.sqlite
+*.sqlite3
+apps/web/dev-dist/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

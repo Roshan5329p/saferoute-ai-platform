@@ -1,0 +1,394 @@
+{
+  "model_version": "saferoute-severity-v1.0.0",
+  "selected_algorithm": "random_forest",
+  "trained_at": "2026-12-19T05:56:29.043985+00:00",
+  "dataset": {
+    "doi": "10.5281/zenodo.16946653",
+    "raw_sha256": "998219e737ee2eb2d9105644abd6fd4eb144980c9c2889d906e06a81907ca867",
+    "clean_rows": 4052,
+    "high_severity_positive_count": 1802,
+    "minor_or_non_injury_count": 2250,
+    "high_severity_base_rate": 0.4447,
+    "unique_spatial_blocks_10km": 85
+  },
+  "validation_protocols": {
+    "spatial_group_kfold_5fold": {
+      "logistic_regression": {
+        "threshold": 0.5,
+        "accuracy": 0.5928,
+        "precision_high_severity": 0.5428,
+        "recall_high_severity": 0.535,
+        "f1_high_severity": 0.5388,
+        "macro_f1": 0.5871,
+        "roc_auc": 0.6134,
+        "pr_auc": 0.5586,
+        "brier_score": 0.2401,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1438,
+            812
+          ],
+          [
+            838,
+            964
+          ]
+        ]
+      },
+      "decision_tree": {
+        "threshold": 0.5,
+        "accuracy": 0.5846,
+        "precision_high_severity": 0.5368,
+        "recall_high_severity": 0.4817,
+        "f1_high_severity": 0.5078,
+        "macro_f1": 0.5743,
+        "roc_auc": 0.6003,
+        "pr_auc": 0.552,
+        "brier_score": 0.2427,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1501,
+            749
+          ],
+          [
+            934,
+            868
+          ]
+        ]
+      },
+      "random_forest": {
+        "threshold": 0.5,
+        "accuracy": 0.6051,
+        "precision_high_severity": 0.5634,
+        "recall_high_severity": 0.4978,
+        "f1_high_severity": 0.5286,
+        "macro_f1": 0.5944,
+        "roc_auc": 0.617,
+        "pr_auc": 0.5657,
+        "brier_score": 0.2374,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1555,
+            695
+          ],
+          [
+            905,
+            897
+          ]
+        ]
+      },
+      "xgboost": {
+        "threshold": 0.5,
+        "accuracy": 0.5849,
+        "precision_high_severity": 0.5335,
+        "recall_high_severity": 0.5305,
+        "f1_high_severity": 0.532,
+        "macro_f1": 0.5795,
+        "roc_auc": 0.6079,
+        "pr_auc": 0.5524,
+        "brier_score": 0.2415,
+        "confusion_matrix_labels": [
+          "minor_or_non_injury",
+          "fatal_or_grievous"
+        ],
+        "confusion_matrix": [
+          [
+            1414,
+            836
+          ],
+          [
+            846,
+            956
+          ]
+        ]
+      }
+    },
+    "temporal_holdout": {
+      "split_info": {
+        "train_years": [
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018
+        ],
+        "test_years": [
+          2022,
+          2023
+        ],
+        "train_rows": 3247,
+        "test_rows": 805,
+        "train_high_severity_rate": 0.4583,
+        "test_high_severity_rate": 0.3901
+      },
+      "models": {
+        "logistic_regression": {
+          "threshold": 0.5,
+          "accuracy": 0.5491,
+          "precision_high_severity": 0.4478,
+          "recall_high_severity": 0.6688,
+          "f1_high_severity": 0.5364,
+          "macro_f1": 0.5487,
+          "roc_auc": 0.5951,
+          "pr_auc": 0.4772,
+          "brier_score": 0.2538,
+          "confusion_matrix_labels": [
+            "minor_or_non_injury",
+            "fatal_or_grievous"
+          ],
+          "confusion_matrix": [
+            [
+              232,
+              259
+            ],
+            [
+              104,
+              210
+            ]
+          ]
+        },
+        "decision_tree": {
+          "threshold": 0.5,
+          "accuracy": 0.5689,
+          "precision_high_severity": 0.4612,
+          "recall_high_severity": 0.6242,
+          "f1_high_severity": 0.5304,
+          "macro_f1": 0.566,
+          "roc_auc": 0.6056,
+          "pr_auc": 0.4833,
+          "brier_score": 0.2498,
+          "confusion_matrix_labels": [
+            "minor_or_non_injury",
+            "fatal_or_grievous"
+          ],
+          "confusion_matrix": [
+            [
+              262,
+              229
+            ],
+            [
+              118,
+              196
+            ]
+          ]
+        },
+        "random_forest": {
+          "threshold": 0.5,
+          "accuracy": 0.5528,
+          "precision_high_severity": 0.4504,
+          "recall_high_severity": 0.6656,
+          "f1_high_severity": 0.5373,
+          "macro_f1": 0.5523,
+          "roc_auc": 0.6124,
+          "pr_auc": 0.4992,
+          "brier_score": 0.2478,
+          "confusion_matrix_labels": [
+            "minor_or_non_injury",
+            "fatal_or_grievous"
+          ],
+          "confusion_matrix": [
+            [
+              236,
+              255
+            ],
+            [
+              105,
+              209
+            ]
+          ]
+        },
+        "xgboost": {
+          "threshold": 0.5,
+          "accuracy": 0.5615,
+          "precision_high_severity": 0.4577,
+          "recall_high_severity": 0.672,
+          "f1_high_severity": 0.5445,
+          "macro_f1": 0.5609,
+          "roc_auc": 0.6103,
+          "pr_auc": 0.4949,
+          "brier_score": 0.2492,
+          "confusion_matrix_labels": [
+            "minor_or_non_injury",
+            "fatal_or_grievous"
+          ],
+          "confusion_matrix": [
+            [
+              241,
+              250
+            ],
+            [
+              103,
+              211
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "calibration_and_thresholds": {
+    "method": "out_of_fold_platt_scaling",
+    "uncalibrated_oof_brier": 0.2374,
+    "calibrated_oof_brier": 0.2349,
+    "thresholds": {
+      "low_threshold": 0.379,
+      "high_threshold": 0.495
+    },
+    "alert_tier_med_plus_high_at_low_threshold": {
+      "threshold": 0.379,
+      "accuracy": 0.5291,
+      "precision_high_severity": 0.4811,
+      "recall_high_severity": 0.7486,
+      "f1_high_severity": 0.5858,
+      "macro_f1": 0.5202,
+      "roc_auc": 0.617,
+      "pr_auc": 0.5657,
+      "brier_score": 0.2349,
+      "confusion_matrix_labels": [
+        "minor_or_non_injury",
+        "fatal_or_grievous"
+      ],
+      "confusion_matrix": [
+        [
+          795,
+          1455
+        ],
+        [
+          453,
+          1349
+        ]
+      ]
+    },
+    "alert_tier_high_only_at_high_threshold": {
+      "threshold": 0.495,
+      "accuracy": 0.617,
+      "precision_high_severity": 0.6102,
+      "recall_high_severity": 0.384,
+      "f1_high_severity": 0.4714,
+      "macro_f1": 0.5855,
+      "roc_auc": 0.617,
+      "pr_auc": 0.5657,
+      "brier_score": 0.2349,
+      "confusion_matrix_labels": [
+        "minor_or_non_injury",
+        "fatal_or_grievous"
+      ],
+      "confusion_matrix": [
+        [
+          1808,
+          442
+        ],
+        [
+          1110,
+          692
+        ]
+      ]
+    },
+    "oof_risk_band_distribution": {
+      "low": 1248,
+      "medium": 1670,
+      "high": 1134
+    }
+  },
+  "companion_3class_spatial_cv": {
+    "model": "random_forest_3class",
+    "protocol": "5-fold_spatial_group_kfold",
+    "accuracy": 0.3892,
+    "macro_f1": 0.3792,
+    "roc_auc_ovr_macro": 0.6092,
+    "per_class_recall": {
+      "no_injury": 0.7306,
+      "minor_injury": 0.2064,
+      "fatal_or_grievous": 0.4112
+    },
+    "confusion_matrix_labels": [
+      "no_injury",
+      "minor_injury",
+      "fatal_or_grievous"
+    ],
+    "confusion_matrix": [
+      [
+        518,
+        104,
+        87
+      ],
+      [
+        784,
+        318,
+        439
+      ],
+      [
+        764,
+        297,
+        741
+      ]
+    ]
+  },
+  "global_shap_importance": [
+    {
+      "feature": "vehicle_category",
+      "display_name": "Vehicle Category",
+      "mean_abs_shap": 0.0599
+    },
+    {
+      "feature": "time_of_day",
+      "display_name": "Time of Day (Cyclic)",
+      "mean_abs_shap": 0.0252
+    },
+    {
+      "feature": "road_condition",
+      "display_name": "Road Geometry / Alignment",
+      "mean_abs_shap": 0.0216
+    },
+    {
+      "feature": "weather_condition",
+      "display_name": "Weather Condition",
+      "mean_abs_shap": 0.01
+    },
+    {
+      "feature": "is_night_or_twilight",
+      "display_name": "Night / Low-Light Window",
+      "mean_abs_shap": 0.0095
+    },
+    {
+      "feature": "day_of_week",
+      "display_name": "Day of Week",
+      "mean_abs_shap": 0.007
+    },
+    {
+      "feature": "area_type",
+      "display_name": "Area Type (Urban vs Rural Highway)",
+      "mean_abs_shap": 0.0061
+    },
+    {
+      "feature": "road_feature",
+      "display_name": "Road Cross-Section / Lane Configuration",
+      "mean_abs_shap": 0.0034
+    },
+    {
+      "feature": "is_weekend",
+      "display_name": "Weekend Travel",
+      "mean_abs_shap": 0.0014
+    }
+  ],
+  "artifact_path": "ml/artifacts/severity_pipeline_v1.joblib",
+  "artifact_bytes": 1616551,
+  "scientific_limitations": [
+    "Estimates conditional injury severity (Fatal/Grievous vs Minor/Non-Injury) IF a crash occurs \u2014 NOT crash probability (no AADT exposure denominator).",
+    "Post-crash variables (Causes_D, Vehicle_Type_Involved_J_V2, casualty counts, chainage markers) were strictly excluded to prevent target leakage.",
+    "Original Zenodo CSV contained 8,116 raw rows with only 4,053 exact unique rows; deduplicated prior to splitting (plus 1 anomalous year-2003 row dropped).",
+    "Moderate ROC-AUC reflects genuine pre-incident uncertainty when human error, exact speed, and traffic density are unobserved.",
+    "Trained on 4 NHAI corridors; non-highway rural/tertiary/residential roads receive a domain_shift_warning."
+  ]
+}
