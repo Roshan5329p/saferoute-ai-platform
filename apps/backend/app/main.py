@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
-from sqlalchemy import text
+from sqlalchemy import inspect, text
 
 from app.core.config import get_settings
 from app.core.logging_config import configure_logging
@@ -28,7 +28,8 @@ limiter = Limiter(key_func=get_remote_address, default_limits=["120/minute"])
 async def lifespan(_app: FastAPI):
     configure_logging()
     logger.info("Starting %s v%s", settings.APP_NAME, settings.APP_VERSION)
-    Base.metadata.create_all(bind=engine)
+    if not settings.is_postgres or not inspect(engine).has_table("road_segments"):
+        Base.metadata.create_all(bind=engine)
     ml_service.load()
     yield
     logger.info("Shutting down %s", settings.APP_NAME)

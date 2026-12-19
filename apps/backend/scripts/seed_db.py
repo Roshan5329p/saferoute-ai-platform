@@ -26,12 +26,17 @@ from app.db.session import Base, SessionLocal, engine  # noqa: E402
 
 def seed_all() -> None:
     settings = get_settings()
-    if settings.is_postgres:
-        from sqlalchemy import text
+    from sqlalchemy import inspect, text
 
+    if settings.is_postgres:
         with engine.begin() as conn:
-            conn.execute(text("CREATE EXTENSION IF NOT EXISTS postgis;"))
-    Base.metadata.create_all(bind=engine)
+            has_postgis = conn.execute(
+                text("SELECT 1 FROM pg_extension WHERE extname = 'postgis'")
+            ).scalar()
+            if not has_postgis:
+                conn.execute(text("CREATE EXTENSION IF NOT EXISTS postgis;"))
+    if not settings.is_postgres or not inspect(engine).has_table("road_segments"):
+        Base.metadata.create_all(bind=engine)
 
     db = SessionLocal()
     try:

@@ -33,6 +33,7 @@ def _build_engine():
         return eng
     return create_engine(
         url,
+        connect_args={"connect_timeout": 10},
         pool_pre_ping=True,
         pool_size=5,
         max_overflow=10,
